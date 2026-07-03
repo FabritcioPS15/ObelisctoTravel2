@@ -17,7 +17,7 @@ export function HeroSection() {
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
           backgroundImage:
-            "url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=80')",
+            "url('/HeroImage.jpeg')",
         }}
       >
         <div className="absolute inset-0 bg-black/30" />
