@@ -3,8 +3,15 @@
 import Link from "next/link"
 import { useLang } from "@/lib/store/lang"
 import { t } from "@/lib/i18n/translations"
-import { Facebook, Instagram, Twitter, Youtube, MapPin, Phone, Mail } from "lucide-react"
+import { Facebook, Instagram, Youtube, MapPin, Phone, Mail, type LucideIcon } from "lucide-react"
 import Image from "next/image"
+import { siteConfig, socialLinks, type SocialNetwork } from "@/lib/seo/site"
+
+const socialIcons: Record<SocialNetwork, LucideIcon> = {
+  Facebook,
+  Instagram,
+  YouTube: Youtube,
+}
 
 export function Footer() {
   const { locale } = useLang()
@@ -23,17 +30,25 @@ export function Footer() {
             <p className="text-white/80 leading-relaxed text-sm">
               {tr.footer.description}
             </p>
-            <div className="flex gap-4 pt-2">
-              <a href="#" className="h-10 w-10 flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-secondary hover:text-white transition-colors">
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a href="#" className="h-10 w-10 flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-secondary hover:text-white transition-colors">
-                <Instagram className="h-5 w-5" />
-              </a>
-              <a href="#" className="h-10 w-10 flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-secondary hover:text-white transition-colors">
-                <Youtube className="h-5 w-5" />
-              </a>
-            </div>
+            {socialLinks.length > 0 && (
+              <div className="flex gap-4 pt-2">
+                {socialLinks.map(({ name, url }) => {
+                  const Icon = socialIcons[name]
+                  return (
+                    <a
+                      key={name}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Obelisco Travel en ${name}`}
+                      className="h-10 w-10 flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-secondary hover:text-white transition-colors"
+                    >
+                      <Icon className="h-5 w-5" />
+                    </a>
+                  )
+                })}
+              </div>
+            )}
           </div>
 
           {/* Explore */}
@@ -65,15 +80,15 @@ export function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-sm text-white/70">
                 <MapPin className="h-5 w-5 text-secondary flex-shrink-0" />
-                <span>Jr. Lima 123, Ayacucho, Perú</span>
+                <span>{`${siteConfig.address.street}, ${siteConfig.address.locality}, Perú`}</span>
               </li>
               <li className="flex items-center gap-3 text-sm text-white/70">
                 <Phone className="h-5 w-5 text-secondary flex-shrink-0" />
-                <span>+51 999 999 999</span>
+                <span>{siteConfig.phone}</span>
               </li>
               <li className="flex items-center gap-3 text-sm text-white/70">
                 <Mail className="h-5 w-5 text-secondary flex-shrink-0" />
-                <span>info@obeliscotravel.pe</span>
+                <span>{siteConfig.email}</span>
               </li>
             </ul>
           </div>

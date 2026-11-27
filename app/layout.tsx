@@ -1,37 +1,50 @@
 import type { Metadata } from 'next'
-import { DM_Serif_Display, DM_Sans } from 'next/font/google'
+import { Bebas_Neue, Rubik } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
 import { FloatingWhatsApp } from '@/components/layout/floating-whatsapp'
+import { JsonLd } from '@/components/seo/json-ld'
+import { organizationSchema, webSiteSchema } from '@/lib/seo/schema'
+import { siteConfig } from '@/lib/seo/site'
 import './globals.css'
 
-const dmSerif = DM_Serif_Display({ subsets: ['latin'], weight: '400', variable: '--font-dm-serif' });
-const dmSans = DM_Sans({ subsets: ['latin'], weight: ['300', '400', '500'], variable: '--font-dm-sans' });
+const bebasNeue = Bebas_Neue({ subsets: ['latin'], weight: '400', variable: '--font-bebas-neue' });
+const rubik = Rubik({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'], variable: '--font-rubik' });
 
 export const metadata: Metadata = {
-  title: 'Obelisco Travel | Tours Privados y Aventura en Perú',
-  description: 'Experiencias de viaje auténticas en Ayacucho y el Perú. Tours privados, trekking, aventura y conexión con la cultura andina. Master Guides certificados.',
-  keywords: ['Ayacucho', 'Perú', 'tours privados', 'trekking', 'aventura', 'andes', 'viajes'],
-  generator: 'v0.app',
+  metadataBase: new URL(siteConfig.url),
+  title: siteConfig.title,
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  keywords: [...siteConfig.keywords],
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
+  },
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    locale: 'es_PE',
+    url: '/',
+    siteName: siteConfig.name,
+    title: siteConfig.title,
+    description: siteConfig.description,
+    images: [{ url: siteConfig.image, width: 1200, height: 630, alt: 'Tours en Ayacucho con Obelisco Travel' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteConfig.title,
+    description: siteConfig.description,
+    images: [siteConfig.image],
+  },
   icons: {
-    icon: [
-      {
-        url: '/favicon.png',
-        type: 'image/png',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: [
-      {
-        url: '/apple-icon.png',
-        type: 'image/png',
-      }
-    ]
-  }
+    icon: [{ url: '/favicon.png', type: 'image/png', sizes: 'any' }],
+  },
 }
 
 export default function RootLayout({
@@ -41,7 +54,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className="bg-background">
-      <body className={`${dmSans.variable} ${dmSerif.variable} font-sans antialiased`}>
+      <body className={`${rubik.variable} ${bebasNeue.variable} font-sans antialiased`}>
+        <JsonLd schema={[organizationSchema, webSiteSchema]} />
         <Header />
         <main className="min-h-screen pt-16">
           {children}

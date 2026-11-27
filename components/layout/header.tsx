@@ -23,12 +23,13 @@ export function Header() {
   const [langOpen, setLangOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
-  // Add scroll effect for navbar shadow
+  // Add scroll effect for navbar color & shadow
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20)
     }
-    window.addEventListener("scroll", handleScroll)
+    handleScroll()
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
@@ -68,17 +69,27 @@ export function Header() {
   const currentLang = languages.find((l) => l.code === locale)!
 
   return (
-    <header
+    <motion.header
+      initial={{ y: -12, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-        ? "bg-background/60 backdrop-blur-md shadow-sm py-1.5 border-b border-border/40"
-        : "bg-background py-2 border-b border-transparent"
+        ? "bg-primary/95 backdrop-blur-md shadow-lg py-1.5 border-b border-white/10 text-white"
+        : "bg-background/95 backdrop-blur-sm py-2 border-b border-transparent text-foreground"
         }`}
     >
       <nav className="mx-auto flex max-w-[1400px] items-center justify-between px-4 lg:px-8 relative z-10">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3 group">
           <div className="relative">
-            <Image src="/Logo.png" alt="Obelisco Travel" width={100} height={100} className="h-20 w-auto transition-transform duration-300 group-hover:scale-110" />
+            <Image
+              src="/Logo.png"
+              alt="Obelisco Travel"
+              width={100}
+              height={100}
+              priority
+              className={`w-auto transition-all duration-300 group-hover:scale-105 ${scrolled ? "h-16" : "h-20"}`}
+            />
           </div>
         </Link>
 
@@ -93,24 +104,36 @@ export function Header() {
             >
               <Link
                 href={item.href}
-                className="group relative flex items-center gap-1.5 text-base font-semibold text-muted-foreground transition-colors hover:text-foreground"
+                className={`group relative flex items-center gap-1.5 text-sm font-medium transition-colors ${
+                  scrolled
+                    ? "text-white/85 hover:text-white"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
               >
                 {item.name}
                 {item.submenu && (
-                  <ChevronDown className="h-4 w-4 transition-transform duration-200 group-hover:text-primary" />
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform duration-200 ${
+                      scrolled ? "group-hover:text-secondary" : "group-hover:text-primary"
+                    }`}
+                  />
                 )}
                 {/* Animated underline */}
-                <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-primary transition-all duration-300 ease-out group-hover:w-full" />
+                <span
+                  className={`absolute -bottom-1 left-0 h-[2px] w-0 transition-all duration-200 ease-out group-hover:w-full ${
+                    scrolled ? "bg-secondary" : "bg-primary"
+                  }`}
+                />
               </Link>
 
               {/* Dropdown with animation */}
               <AnimatePresence>
                 {item.submenu && openSubmenu === item.name && (
                   <motion.div
-                    initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                    initial={{ opacity: 0, y: 6, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                    transition={{ duration: 0.2 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.97 }}
+                    transition={{ duration: 0.15 }}
                     className={`absolute left-1/2 -translate-x-1/2 top-full pt-2 z-50 ${item.megaMenu ? "w-[600px]" : "w-[240px]"}`}
                   >
                     {item.megaMenu ? (
@@ -183,21 +206,25 @@ export function Header() {
             <button
               onClick={() => setLangOpen(!langOpen)}
               onBlur={() => setTimeout(() => setLangOpen(false), 200)}
-              className="flex items-center gap-2 rounded-xl border border-border/50 bg-background/50 px-3.5 py-2 text-sm font-bold text-foreground shadow-sm transition-all hover:border-primary hover:text-primary hover:shadow-md"
+              className={`flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-medium shadow-sm transition-all ${
+                scrolled
+                  ? "border-white/20 bg-white/10 text-white hover:border-secondary hover:bg-white/15"
+                  : "border-border/50 bg-background/50 text-foreground hover:border-primary hover:text-primary hover:shadow-md"
+              }`}
             >
-              <Globe className="h-4 w-4 text-primary" />
+              <Globe className={`h-4 w-4 ${scrolled ? "text-secondary" : "text-primary"}`} />
               <span className="uppercase tracking-widest">{currentLang.code}</span>
-              <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${langOpen ? "rotate-180" : ""}`} />
+              <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${langOpen ? "rotate-180" : ""}`} />
             </button>
 
             {/* Language Dropdown */}
             <AnimatePresence>
               {langOpen && (
                 <motion.div
-                  initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                  initial={{ opacity: 0, y: 6, scale: 0.97 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                  transition={{ duration: 0.2 }}
+                  exit={{ opacity: 0, y: 6, scale: 0.97 }}
+                  transition={{ duration: 0.15 }}
                   className="absolute right-0 top-full mt-3 z-50 w-48"
                 >
                   <div className="rounded-2xl border border-border/50 bg-background/95 backdrop-blur-xl shadow-xl p-1.5">
@@ -221,7 +248,13 @@ export function Header() {
           </div>
 
           <Link href="/contacto">
-            <Button className="rounded-xl bg-primary px-6 py-3.5 text-base font-bold text-primary-foreground shadow-lg shadow-primary/20 transition-all duration-300 hover:scale-105 hover:bg-primary/90 hover:shadow-primary/30">
+            <Button
+              className={`rounded-xl px-6 py-3.5 text-sm font-medium shadow-lg transition-all duration-200 hover:scale-105 ${
+                scrolled
+                  ? "bg-secondary text-white hover:bg-secondary/90 shadow-secondary/20"
+                  : "bg-primary text-primary-foreground hover:bg-primary/90 shadow-primary/20 hover:shadow-primary/30"
+              }`}
+            >
               {tr.cta.contactUs}
             </Button>
           </Link>
@@ -230,7 +263,11 @@ export function Header() {
         {/* Mobile Hamburger */}
         <button
           type="button"
-          className="lg:hidden relative z-50 inline-flex items-center justify-center rounded-xl p-2.5 text-foreground transition-colors hover:bg-muted"
+          className={`lg:hidden relative z-50 inline-flex items-center justify-center rounded-xl p-2.5 transition-colors ${
+            scrolled && !mobileMenuOpen
+              ? "text-white hover:bg-white/10"
+              : "text-foreground hover:bg-muted"
+          }`}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
           <span className="sr-only">Abrir menú</span>
@@ -242,11 +279,11 @@ export function Header() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute top-0 left-0 right-0 lg:hidden bg-background/95 backdrop-blur-xl border-b border-border/50 shadow-2xl pt-24 pb-6 px-4"
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute top-0 left-0 right-0 lg:hidden bg-background/95 backdrop-blur-xl border-b border-border/50 shadow-2xl pt-24 pb-6 px-4 text-foreground"
           >
             <div className="space-y-1">
               {navigation.map((item, i) => (
@@ -345,6 +382,6 @@ export function Header() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   )
 }

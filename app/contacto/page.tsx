@@ -3,6 +3,7 @@ import { ArrowRight, Mail, Phone, MapPin, Clock } from "lucide-react"
 import { ScrollAnimation } from "@/components/ui/scroll-animation"
 import { PageBanner } from "@/components/ui/page-banner"
 import { ContactoForm } from "@/components/contacto/contacto-form"
+import { siteConfig, whatsappUrl } from "@/lib/seo/site"
 
 export const metadata = {
   title: "Contáctenos | Obelisco Travel – Tours en Ayacucho, Perú",
@@ -12,9 +13,9 @@ export const metadata = {
 }
 
 const contactInfo = [
-  { icon: Phone, label: "Teléfono / WhatsApp", value: "+51 999 999 999", href: "https://wa.me/51999999999" },
-  { icon: Mail, label: "Email", value: "info@obeliscotravel.pe", href: "mailto:info@obeliscotravel.pe" },
-  { icon: MapPin, label: "Dirección", value: "Jr. Lima 123, Ayacucho, Perú", href: "#" },
+  { icon: Phone, label: "Teléfono / WhatsApp", value: siteConfig.phone, href: whatsappUrl("Hola, quiero información sobre sus tours") },
+  { icon: Mail, label: "Email", value: siteConfig.email, href: `mailto:${siteConfig.email}` },
+  { icon: MapPin, label: "Dirección", value: `${siteConfig.address.street}, ${siteConfig.address.locality}, Perú`, href: "#" },
   { icon: Clock, label: "Horario de atención", value: "Lun–Sáb: 8:00 am – 7:00 pm", href: "#" },
 ]
 
@@ -60,7 +61,7 @@ export default function ContactoPage() {
                 <h3 className="text-lg font-bold text-foreground mb-2">¿Prefieres WhatsApp?</h3>
                 <p className="text-sm text-muted-foreground mb-4">Escríbenos directamente y te respondemos al instante. ¡Es el método más rápido!</p>
                 <a
-                  href="https://wa.me/51999999999?text=Hola, quiero información sobre sus tours y servicios"
+                  href={whatsappUrl("Hola, quiero información sobre sus tours y servicios")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#20b858] transition-colors"

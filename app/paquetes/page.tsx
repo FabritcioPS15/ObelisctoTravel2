@@ -11,6 +11,7 @@ export const metadata = {
 }
 
 import { PackageList } from "@/components/paquetes/package-list"
+import { PackagesGeneralInfo } from "@/components/paquetes/packages-general-info"
 
 export default function PaquetesPage() {
   return (
@@ -25,6 +26,12 @@ export default function PaquetesPage() {
           </div>
 
           <PackageList />
+        </div>
+      </section>
+
+      <section className="py-16 lg:py-20 bg-muted/20 border-t border-border/50">
+        <div className="mx-auto max-w-7xl px-4 lg:px-8">
+          <PackagesGeneralInfo />
         </div>
       </section>
 

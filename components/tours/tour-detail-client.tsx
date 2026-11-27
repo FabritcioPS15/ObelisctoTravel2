@@ -7,7 +7,7 @@ import Link from "next/link"
 import { useState, useEffect } from "react"
 import { format } from "date-fns"
 import { es, enUS, ptBR } from "date-fns/locale"
-import type { Tour } from "@/lib/data/tours"
+import { tourCategories, type Tour } from "@/lib/data/tours"
 import { ScrollAnimation } from "@/components/ui/scroll-animation"
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { CalendarIcon } from "lucide-react"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel"
+import { whatsappUrl } from "@/lib/seo/site"
 
 const ui: Record<Locale, {
   back: string; duration: string; group: string; highlights: string;
@@ -63,7 +64,7 @@ export function TourDetailClient({ tour }: { tour: Tour }) {
       }
     }
     const personalizedMsg = `Hola, me llamo ${name || "un viajero"}. Me interesa reservar el tour "${tr.name}" para la fecha: ${formattedDate}. ¿Me pueden dar más información?`;
-    window.open(`https://wa.me/51999999999?text=${encodeURIComponent(personalizedMsg)}`, "_blank");
+    window.open(whatsappUrl(personalizedMsg), "_blank");
   }
 
   return (
@@ -91,7 +92,7 @@ export function TourDetailClient({ tour }: { tour: Tour }) {
             {/* Title */}
             <div>
               <span className="inline-block rounded-full bg-primary/10 px-3 py-1.5 text-sm font-semibold text-primary mb-4">
-                Tour Premium
+                {tourCategories.find((c) => c.id === tour.category)?.labels[locale] ?? "Tour"}
               </span>
               <h1 className="text-4xl font-extrabold tracking-tight text-foreground md:text-5xl mb-6 leading-tight">
                 {tr.name}

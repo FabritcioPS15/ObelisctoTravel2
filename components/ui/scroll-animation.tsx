@@ -17,10 +17,10 @@ export function ScrollAnimation({
   direction = "up",
 }: ScrollAnimationProps) {
   const directions = {
-    up: { y: 40, x: 0 },
-    down: { y: -40, x: 0 },
-    left: { x: 40, y: 0 },
-    right: { x: -40, y: 0 },
+    up: { y: 14, x: 0 },
+    down: { y: -14, x: 0 },
+    left: { x: 14, y: 0 },
+    right: { x: -14, y: 0 },
     none: { x: 0, y: 0 },
   };
 
@@ -28,11 +28,11 @@ export function ScrollAnimation({
     <motion.div
       initial={{ opacity: 0, ...directions[direction] }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: "-10%" }}
+      viewport={{ once: true, amount: "some" }}
       transition={{
-        duration: 0.7,
-        delay,
-        ease: [0.21, 0.47, 0.32, 0.98],
+        duration: 0.26,
+        delay: Math.min(delay, 0.12),
+        ease: [0.22, 1, 0.36, 1],
       }}
       className={className}
     >
