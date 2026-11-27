@@ -9,25 +9,28 @@ import { useLang, type Locale } from "@/lib/store/lang"
 
 const ui: Record<
   Locale,
-  { placeholder: string; noResults: string; tourBadge: string; pkgBadge: string }
+  { placeholder: string; noResults: string; tourBadge: string; pkgBadge: string; resultsCount: string }
 > = {
   es: {
     placeholder: "Buscar tours o paquetes...",
     noResults: "No se encontraron resultados.",
     tourBadge: "Tour",
     pkgBadge: "Paquete",
+    resultsCount: "resultados encontrados",
   },
   en: {
     placeholder: "Search tours or packages...",
     noResults: "No results found.",
     tourBadge: "Tour",
     pkgBadge: "Package",
+    resultsCount: "results found",
   },
   pt: {
     placeholder: "Buscar tours ou pacotes...",
     noResults: "Nenhum resultado encontrado.",
     tourBadge: "Tour",
     pkgBadge: "Pacote",
+    resultsCount: "resultados encontrados",
   },
 }
 
@@ -82,6 +85,7 @@ export function HeaderSearch({
         type: "tour" as const,
         href: `/tours/${t.slug}`,
         name: t.translations[locale].name,
+        description: t.translations[locale].description,
         price: t.price,
         meta: t.translations[locale].duration,
       }))
@@ -98,11 +102,12 @@ export function HeaderSearch({
         type: "package" as const,
         href: `/paquetes/${p.slug}`,
         name: p.translations[locale].name,
+        description: p.translations[locale].description,
         price: p.price,
         meta: p.translations[locale].duration,
       }))
 
-    return [...matchedPackages, ...matchedTours].slice(0, 7)
+    return [...matchedPackages, ...matchedTours].slice(0, 10)
   }, [query, locale])
 
   return (
@@ -149,48 +154,65 @@ export function HeaderSearch({
 
       {/* Results Dropdown */}
       {open && query.trim().length > 0 && (
-        <div className="absolute left-0 right-0 top-full mt-2 z-50 rounded-2xl border border-border/60 bg-background/95 backdrop-blur-xl shadow-2xl overflow-hidden text-foreground">
+        <div
+          className={`absolute top-full mt-2.5 z-50 rounded-2xl border border-border/60 bg-background/95 backdrop-blur-xl shadow-2xl overflow-hidden text-foreground ${
+            fullWidth ? "left-0 right-0" : "right-0 w-[min(92vw,540px)]"
+          }`}
+        >
           {results.length === 0 ? (
-            <div className="px-4 py-4 text-center text-xs text-muted-foreground">
+            <div className="px-5 py-6 text-center text-sm text-muted-foreground">
               {label.noResults}
             </div>
           ) : (
-            <ul className="max-h-80 overflow-y-auto divide-y divide-border/40">
-              {results.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => {
-                      setOpen(false)
-                      setQuery("")
-                      onNavigate?.()
-                    }}
-                    className="flex items-center justify-between gap-3 px-3.5 py-2.5 hover:bg-primary/5 transition-colors"
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                        {item.type === "package" ? (
-                          <PackageIcon className="h-4 w-4" />
-                        ) : (
-                          <MapPin className="h-4 w-4" />
-                        )}
+            <>
+              <div className="px-4 py-2 bg-muted/40 border-b border-border/50 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                {results.length} {label.resultsCount}
+              </div>
+              <ul className="max-h-[420px] overflow-y-auto divide-y divide-border/40">
+                {results.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={() => {
+                        setOpen(false)
+                        setQuery("")
+                        onNavigate?.()
+                      }}
+                      className="flex items-start justify-between gap-4 px-4 py-3 hover:bg-primary/5 transition-colors"
+                    >
+                      <div className="flex items-start gap-3 min-w-0">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary mt-0.5">
+                          {item.type === "package" ? (
+                            <PackageIcon className="h-4 w-4" />
+                          ) : (
+                            <MapPin className="h-4 w-4" />
+                          )}
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <p className="text-sm font-medium text-foreground">
+                              {item.name}
+                            </p>
+                            <span className="rounded-md bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary">
+                              {item.type === "package" ? label.pkgBadge : label.tourBadge}
+                            </span>
+                          </div>
+                          <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">
+                            {item.description}
+                          </p>
+                          <p className="text-[11px] text-muted-foreground/80 mt-0.5">
+                            {item.meta}
+                          </p>
+                        </div>
                       </div>
-                      <div className="min-w-0">
-                        <p className="text-xs sm:text-sm font-medium text-foreground truncate">
-                          {item.name}
-                        </p>
-                        <p className="text-[11px] text-muted-foreground truncate">
-                          {item.type === "package" ? label.pkgBadge : label.tourBadge} • {item.meta}
-                        </p>
-                      </div>
-                    </div>
-                    <span className="text-xs font-semibold text-primary shrink-0">
-                      S/ {item.price}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+                      <span className="text-sm font-semibold text-primary shrink-0 pt-0.5">
+                        S/ {item.price}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
           )}
         </div>
       )}

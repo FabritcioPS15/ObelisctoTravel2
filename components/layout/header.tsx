@@ -30,7 +30,7 @@ import { useLang, type Locale } from "@/lib/store/lang"
 import { t } from "@/lib/i18n/translations"
 import { siteConfig } from "@/lib/seo/site"
 import { packages } from "@/lib/data/packages"
-import { tours, tourCategories } from "@/lib/data/tours"
+import { tours, tourCategories, type TourCategory } from "@/lib/data/tours"
 import { HeaderSearch } from "@/components/layout/header-search"
 
 const languages: { code: Locale; label: string }[] = [
@@ -52,6 +52,7 @@ interface NavItem {
   href: string
   icon: LucideIcon
   megaMenu?: boolean
+  isToursMega?: boolean
   megaImage?: string
   megaDesc?: string
   megaCta?: string
@@ -62,6 +63,7 @@ export function Header() {
   const { locale, setLocale } = useLang()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [openSubmenu, setOpenSubmenu] = useState<string | null>(null)
+  const [activeTourCat, setActiveTourCat] = useState<TourCategory>(tourCategories[0].id)
   const [langOpen, setLangOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -102,20 +104,13 @@ export function Header() {
     icon: PackageIcon,
   }))
 
-  const tourSubmenu: SubmenuItem[] = tourCategories.map((cat) => {
-    const count = tours.filter((item) => item.category === cat.id).length
-    return {
-      name: cat.labels[locale],
-      href: `/tours?cat=${cat.id}`,
-      description:
-        locale === "en"
-          ? `${count} ${count === 1 ? "tour available" : "tours available"}`
-          : locale === "pt"
-            ? `${count} ${count === 1 ? "tour disponível" : "tours disponíveis"}`
-            : `${count} ${count === 1 ? "tour disponible" : "tours disponibles"}`,
-      icon: MapPin,
-    }
-  })
+  const tourSubmenu: SubmenuItem[] = tours.map((tour) => ({
+    name: tour.translations[locale].name,
+    href: `/tours/${tour.slug}`,
+    description: tour.translations[locale].duration,
+    badge: `S/ ${tour.price}`,
+    icon: MapPin,
+  }))
 
   // Main navigation with icons & megamenus (without "Inicio" — logo links to "/")
   const navigation: NavItem[] = [
@@ -190,6 +185,7 @@ export function Header() {
       href: "/tours",
       icon: MapPin,
       megaMenu: true,
+      isToursMega: true,
       megaImage:
         "https://images.unsplash.com/photo-1506953823976-52e1fdc0149a?auto=format&fit=crop&w=800&q=80",
       megaDesc:
@@ -338,10 +334,113 @@ export function Header() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 6, scale: 0.97 }}
                         transition={{ duration: 0.15 }}
-                        className="absolute left-1/2 -translate-x-1/2 top-full pt-2 z-50 w-[640px]"
+                        className={`absolute left-1/2 -translate-x-1/2 top-full pt-2 z-50 ${
+                          item.isToursMega
+                            ? "w-[min(92vw,860px)]"
+                            : "w-[min(92vw,680px)]"
+                        }`}
                       >
-                        <div className="bg-background/95 backdrop-blur-xl border border-border/50 rounded-2xl shadow-xl overflow-hidden flex text-foreground">
-                          <div className="w-1/3 bg-muted relative p-6 flex flex-col justify-end overflow-hidden group/mega">
+                        {item.isToursMega ? (
+                          <div className="bg-background/95 backdrop-blur-xl border border-border/50 rounded-2xl shadow-2xl overflow-hidden flex text-foreground">
+                            {/* Left: Categories */}
+                            <div className="w-[36%] bg-muted/40 border-r border-border/50 p-3 flex flex-col justify-between">
+                              <div className="space-y-1">
+                                {tourCategories.map((cat) => {
+                                  const isActive = activeTourCat === cat.id
+                                  const count = tours.filter((tItem) => tItem.category === cat.id).length
+                                  return (
+                                    <Link
+                                      key={cat.id}
+                                      href={`/tours?cat=${cat.id}`}
+                                      onMouseEnter={() => setActiveTourCat(cat.id)}
+                                      onFocus={() => setActiveTourCat(cat.id)}
+                                      onClick={() => setOpenSubmenu(null)}
+                                      className={`flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm transition-all ${
+                                        isActive
+                                          ? "bg-primary text-primary-foreground font-medium shadow-sm"
+                                          : "text-foreground/85 hover:bg-background hover:text-primary"
+                                      }`}
+                                    >
+                                      <span className="truncate">{cat.labels[locale]}</span>
+                                      <span
+                                        className={`text-xs shrink-0 rounded-full px-2 py-0.5 ${
+                                          isActive
+                                            ? "bg-white/20 text-white"
+                                            : "bg-muted text-muted-foreground"
+                                        }`}
+                                      >
+                                        {count}
+                                      </span>
+                                    </Link>
+                                  )
+                                })}
+                              </div>
+                              <Link
+                                href="/tours"
+                                onClick={() => setOpenSubmenu(null)}
+                                className="mt-3 flex items-center justify-center gap-1.5 rounded-xl border border-primary/25 bg-background px-3 py-2 text-xs font-medium text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
+                              >
+                                {item.megaCta} ({tours.length})
+                                <ArrowRight className="h-3.5 w-3.5" />
+                              </Link>
+                            </div>
+
+                            {/* Right: Tours for hovered category */}
+                            <div className="w-[64%] p-5">
+                              <div className="flex items-center justify-between pb-3 mb-3 border-b border-border/50">
+                                <h4 className="text-lg text-foreground">
+                                  {tourCategories.find((c) => c.id === activeTourCat)?.labels[locale]}
+                                </h4>
+                                <Link
+                                  href={`/tours?cat=${activeTourCat}`}
+                                  onClick={() => setOpenSubmenu(null)}
+                                  className="text-xs font-medium text-primary hover:underline inline-flex items-center gap-1"
+                                >
+                                  {locale === "en" ? "See category" : locale === "pt" ? "Ver categoria" : "Ver categoría"}
+                                  <ArrowRight className="h-3 w-3" />
+                                </Link>
+                              </div>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                {tours
+                                  .filter((tItem) => tItem.category === activeTourCat)
+                                  .map((tItem) => {
+                                    const tTr = tItem.translations[locale]
+                                    return (
+                                      <Link
+                                        key={tItem.slug}
+                                        href={`/tours/${tItem.slug}`}
+                                        onClick={() => setOpenSubmenu(null)}
+                                        className="group/link flex items-center justify-between gap-3 rounded-xl p-2.5 hover:bg-primary/5 border border-transparent hover:border-border/60 transition-all"
+                                      >
+                                        <div className="flex items-start gap-2.5 min-w-0">
+                                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover/link:bg-primary group-hover/link:text-white transition-colors">
+                                            <MapPin className="h-4 w-4" />
+                                          </div>
+                                          <div className="min-w-0">
+                                            <h5 className="text-sm font-medium text-foreground group-hover/link:text-primary transition-colors truncate">
+                                              {tTr.name}
+                                            </h5>
+                                            <p className="text-[11px] text-muted-foreground mt-0.5 truncate">
+                                              {tTr.duration}
+                                            </p>
+                                          </div>
+                                        </div>
+                                        <span className="shrink-0 rounded-md bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
+                                          S/ {tItem.price}
+                                        </span>
+                                      </Link>
+                                    )
+                                  })}
+                              </div>
+                            </div>
+                          </div>
+                        ) : (
+                        <div className="bg-background/95 backdrop-blur-xl border border-border/50 rounded-2xl shadow-2xl overflow-hidden flex text-foreground">
+                          <div
+                            className={`bg-muted relative p-6 flex flex-col justify-end overflow-hidden group/mega ${
+                              item.submenu.length > 6 ? "w-1/4" : "w-1/3"
+                            }`}
+                          >
                             <img
                               src={item.megaImage}
                               alt={item.name}
@@ -363,8 +462,12 @@ export function Header() {
                             </div>
                           </div>
                           <div
-                            className={`w-2/3 p-4 grid gap-1.5 ${
-                              item.submenu.length > 4 ? "grid-cols-2" : "grid-cols-1"
+                            className={`p-4 grid gap-2 max-h-[70vh] overflow-y-auto ${
+                              item.submenu.length > 6
+                                ? "w-3/4 grid-cols-3"
+                                : item.submenu.length > 4
+                                  ? "w-2/3 grid-cols-2"
+                                  : "w-2/3 grid-cols-1"
                             }`}
                           >
                             {item.submenu.map((sub) => (
@@ -396,6 +499,7 @@ export function Header() {
                             ))}
                           </div>
                         </div>
+                        )}
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -575,7 +679,7 @@ export function Header() {
                           exit={{ height: 0, opacity: 0 }}
                           className="overflow-hidden bg-muted/20"
                         >
-                          <div className="px-6 py-2 space-y-1 border-l-2 border-primary/20 ml-5 my-1">
+                          <div className="px-6 py-2 space-y-1 border-l-2 border-primary/20 ml-5 my-1 max-h-72 overflow-y-auto">
                             {item.submenu.map((sub) => (
                               <Link
                                 key={sub.name}
