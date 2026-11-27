@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link"
 import { Clock, Users, ArrowRight } from "lucide-react"
 import { useLang, type Locale } from "@/lib/store/lang"
@@ -17,6 +17,13 @@ export function TourList() {
   const { locale } = useLang()
   const label = ui[locale]
   const [selectedCategory, setSelectedCategory] = useState<TourCategory | "all">("all")
+
+  useEffect(() => {
+    const catParam = new URLSearchParams(window.location.search).get("cat")
+    if (catParam && tourCategories.some((c) => c.id === catParam)) {
+      setSelectedCategory(catParam as TourCategory)
+    }
+  }, [])
 
   const categoryLabels = Object.fromEntries(
     tourCategories.map((cat) => [cat.id, cat.labels[locale]])

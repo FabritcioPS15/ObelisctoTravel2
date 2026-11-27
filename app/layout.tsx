@@ -57,7 +57,7 @@ export default function RootLayout({
       <body className={`${rubik.variable} ${bebasNeue.variable} font-sans antialiased`}>
         <JsonLd schema={[organizationSchema, webSiteSchema]} />
         <Header />
-        <main className="min-h-screen pt-16">
+        <main className="min-h-screen pt-24 lg:pt-28">
           {children}
         </main>
         <Footer />

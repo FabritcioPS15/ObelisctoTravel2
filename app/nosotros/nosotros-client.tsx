@@ -24,7 +24,7 @@ export default function NosotrosClient() {
   const stats = [
     { value: "10+", label: nosotros.stats.exp },
     { value: "500+", label: nosotros.stats.travelers },
-    { value: "11", label: nosotros.stats.tours },
+    { value: "21+", label: nosotros.stats.tours },
     { value: "100%", label: nosotros.stats.private },
   ];
 
