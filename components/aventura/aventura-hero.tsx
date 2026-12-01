@@ -1,9 +1,6 @@
-import { Button } from "@/components/ui/button"
-import { ChevronDown } from "lucide-react"
-
 export function AventuraHero() {
   return (
-    <section className="relative h-[70vh] min-h-[500px] flex items-center justify-center overflow-hidden">
+    <section className="relative h-[70vh] min-h-[500px] flex items-center overflow-hidden">
       {/* Background Image */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -16,26 +13,15 @@ export function AventuraHero() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 mx-auto max-w-4xl px-4 text-center text-white">
-        <h1 className="text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl text-balance italic">
-          Desafía tus límites en los Andes.
-        </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-white/90 leading-relaxed">
-          Trekking, Rappel, Senderismo y más. Experiencias diseñadas para quienes
-          buscan la adrenalina en los paisajes más remotos.
-        </p>
-        <div className="mt-8">
-          <Button
-            size="lg"
-            variant="outline"
-            className="border-white bg-transparent text-white hover:bg-white/10"
-            asChild
-          >
-            <a href="#modalidades">
-              Descubre Rutas
-              <ChevronDown className="ml-2 h-4 w-4" />
-            </a>
-          </Button>
+      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 text-left text-white sm:px-6 lg:px-8">
+        <div className="max-w-4xl">
+          <h1 className="text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl text-balance italic">
+            Desafía tus límites en los Andes.
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg text-white/90 leading-relaxed">
+            Trekking, Rappel, Senderismo y más. Experiencias diseñadas para quienes
+            buscan la adrenalina en los paisajes más remotos.
+          </p>
         </div>
       </div>
     </section>

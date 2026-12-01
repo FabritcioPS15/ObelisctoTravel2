@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Bebas_Neue, Rubik } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { Header } from '@/components/layout/header'
+import { SiteBreadcrumb } from '@/components/layout/site-breadcrumb'
 import { Footer } from '@/components/layout/footer'
 import { FloatingWhatsApp } from '@/components/layout/floating-whatsapp'
 import { JsonLd } from '@/components/seo/json-ld'
@@ -57,7 +58,10 @@ export default function RootLayout({
       <body className={`${rubik.variable} ${bebasNeue.variable} font-sans antialiased`}>
         <JsonLd schema={[organizationSchema, webSiteSchema]} />
         <Header />
-        <main className="min-h-screen pt-24 lg:pt-28">
+        <main className="min-h-screen">
+          <div className="pt-24 lg:pt-28">
+            <SiteBreadcrumb />
+          </div>
           {children}
         </main>
         <Footer />

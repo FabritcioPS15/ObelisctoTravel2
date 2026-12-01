@@ -1,4 +1,4 @@
-import { HeroSection } from "@/components/home/hero-section"
+import { CarouselHero } from "@/components/home/hero-section"
 import { AboutSection } from "@/components/home/about-section"
 import { ExperiencesGrid } from "@/components/home/experiences-grid"
 import { BenefitsSection } from "@/components/home/benefits-section"
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <HeroSection />
+      <CarouselHero />
       <ScrollAnimation delay={0.05}>
         <AboutSection />
       </ScrollAnimation>

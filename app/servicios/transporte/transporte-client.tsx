@@ -48,7 +48,7 @@ export default function TransporteClient() {
   const tr = t(locale).transporte;
   return (
     <>
-      <section className="relative h-[55vh] min-h-[400px] flex items-center justify-center overflow-hidden">
+      <section className="relative h-[55vh] min-h-[400px] flex items-center overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -58,16 +58,18 @@ export default function TransporteClient() {
         >
           <div className="absolute inset-0 bg-black/55" />
         </div>
-        <div className="relative z-10 text-center text-white px-4 max-w-3xl mx-auto">
-          <span className="inline-block mb-4 rounded-full bg-primary/90 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary-foreground">
-            {tr.heroBadge}
-          </span>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4">
-            {tr.heroTitle}
-          </h1>
-          <p className="text-lg md:text-xl text-white/90 leading-relaxed">
-            {tr.heroSubtitle}
-          </p>
+        <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 text-left text-white sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <span className="inline-block mb-4 rounded-full bg-primary/90 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary-foreground">
+              {tr.heroBadge}
+            </span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4">
+              {tr.heroTitle}
+            </h1>
+            <p className="max-w-2xl text-lg md:text-xl text-white/90 leading-relaxed">
+              {tr.heroSubtitle}
+            </p>
+          </div>
         </div>
       </section>
 

@@ -1,22 +1,39 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useLang } from "@/lib/store/lang";
 import { t } from "@/lib/i18n/translations";
 import { motion } from "framer-motion";
 
+type PageBannerKey =
+  | "nosotros"
+  | "servicios"
+  | "paquetes"
+  | "tours"
+  | "contacto"
+  | "hoteles"
+  | "vuelos";
+
 interface PageBannerProps {
-  pageKey: "nosotros" | "servicios" | "paquetes" | "tours" | "contacto" | "hoteles" | "vuelos";
+  pageKey: PageBannerKey;
   backgroundImage: string;
   className?: string;
-  children?: React.ReactNode;
+  showText?: boolean;
+  children?: ReactNode;
 }
 
-export function PageBanner({ pageKey, backgroundImage, className = "h-[55vh] min-h-[400px]", children }: PageBannerProps) {
+export function PageBanner({
+  pageKey,
+  backgroundImage,
+  className = "h-[40vh] min-h-[300px]",
+  showText = true,
+  children,
+}: PageBannerProps) {
   const { locale } = useLang();
   const banner = t(locale).banners[pageKey];
 
   return (
-    <section className={`relative flex items-center justify-center overflow-hidden ${className}`}>
+    <section className={`relative flex items-center overflow-hidden ${className}`}>
       <motion.div
         initial={{ scale: 1.03 }}
         animate={{ scale: 1 }}
@@ -24,43 +41,56 @@ export function PageBanner({ pageKey, backgroundImage, className = "h-[55vh] min
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: `url('${backgroundImage}')` }}
       >
-        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-black/60" />
       </motion.div>
-      <div className="relative z-10 text-center text-white px-4 max-w-3xl mx-auto mt-16">
-        {"badge" in banner && banner.badge && (
-          <motion.span
-            initial={{ y: 10, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.25, delay: 0 }}
-            className="inline-block mb-4 rounded-full bg-primary/90 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary-foreground"
-          >
-            {banner.badge}
-          </motion.span>
-        )}
-        <motion.h1
-          initial={{ y: 12, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.25, delay: 0.04 }}
-          className="text-5xl md:text-6xl lg:text-7xl font-normal tracking-wide mb-4 drop-shadow-md"
-        >
-          {banner.title}
-        </motion.h1>
-        <motion.p
-          initial={{ y: 12, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.25, delay: 0.08 }}
-          className="text-lg md:text-xl text-white/90 leading-relaxed drop-shadow"
-        >
-          {banner.subtitle}
-        </motion.p>
-        {children && (
-          <motion.div
-            initial={{ y: 10, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.25, delay: 0.12 }}
-          >
-            {children}
-          </motion.div>
+
+      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 text-left text-white sm:px-6 lg:px-8">
+        {showText && (
+          <div className="max-w-3xl">
+            {"badge" in banner && banner.badge && (
+              <motion.span
+                initial={{ y: 10, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.25, delay: 0 }}
+                className="mb-3 inline-block rounded-full bg-primary/90 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-primary-foreground"
+              >
+                {banner.badge}
+              </motion.span>
+            )}
+
+            {banner.title && (
+              <motion.h1
+                initial={{ y: 12, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.25, delay: 0.04 }}
+                className="mb-2 text-3xl font-normal tracking-wide drop-shadow-md md:text-4xl lg:text-5xl"
+              >
+                {banner.title}
+              </motion.h1>
+            )}
+
+            {banner.subtitle && (
+              <motion.p
+                initial={{ y: 12, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.25, delay: 0.08 }}
+                className="max-w-2xl text-base leading-relaxed text-white/90 drop-shadow md:text-lg"
+              >
+                {banner.subtitle}
+              </motion.p>
+            )}
+
+            {children && (
+              <motion.div
+                initial={{ y: 10, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.25, delay: 0.12 }}
+                className="mt-6"
+              >
+                {children}
+              </motion.div>
+            )}
+          </div>
         )}
       </div>
     </section>

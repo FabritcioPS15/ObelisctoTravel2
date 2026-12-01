@@ -16,6 +16,7 @@ import {
   Building,
   ArrowRight,
   Facebook,
+  Home,
   Instagram,
   Youtube,
   Phone,
@@ -24,6 +25,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 import Image from "next/image"
+import { FaWhatsapp } from "react-icons/fa"
 import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { useLang, type Locale } from "@/lib/store/lang"
@@ -75,6 +77,14 @@ export function Header() {
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
+
+  // Lock body scroll while the mobile menu is open
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : ""
+    return () => {
+      document.body.style.overflow = ""
+    }
+  }, [mobileMenuOpen])
 
   const tr = t(locale)
 
@@ -264,7 +274,7 @@ export function Header() {
 
       {/* Main Navbar: Logo + Main Sections + Search */}
       <div
-        className={`transition-all duration-300 ${
+        className={`relative transition-all duration-300 ${
           scrolled
             ? "bg-primary/95 backdrop-blur-md shadow-lg py-1.5 border-b border-white/10 text-white"
             : "bg-background/95 backdrop-blur-sm py-2 border-b border-border/40 text-foreground"
@@ -583,166 +593,231 @@ export function Header() {
                 ? "text-white hover:bg-white/10"
                 : "text-foreground hover:bg-muted"
             }`}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            onClick={() => {
+              setMobileMenuOpen(!mobileMenuOpen)
+              setOpenSubmenu(null)
+            }}
           >
-            <span className="sr-only">Abrir menú</span>
+            <span className="sr-only">{mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}</span>
             {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </nav>
-      </div>
 
-      {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute top-0 left-0 right-0 lg:hidden bg-background/95 backdrop-blur-xl border-b border-border/50 shadow-2xl pt-28 pb-6 px-4 text-foreground max-h-[90vh] overflow-y-auto"
-          >
-            <div className="space-y-2">
-              {/* Mobile Search */}
-              <div className="px-2 pb-2">
-                <HeaderSearch fullWidth onNavigate={() => setMobileMenuOpen(false)} />
-              </div>
-
-              {/* Top utility links in mobile */}
-              <div className="flex items-center justify-between px-4 pb-3 mb-2 border-b border-border/50 text-sm">
-                <div className="flex items-center gap-4">
-                  <Link
-                    href="/nosotros"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline"
-                  >
-                    <Users className="h-4 w-4" />
-                    {tr.nav.about}
-                  </Link>
-                  <span className="text-border">|</span>
-                  <Link
-                    href="/contacto"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline"
-                  >
-                    <Mail className="h-4 w-4" />
-                    {tr.nav.contact}
-                  </Link>
+        {/* Mobile Menu */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-7.5rem)] overflow-y-auto border-b border-border/50 bg-background/95 pb-8 pt-3 shadow-2xl backdrop-blur-xl lg:hidden"
+            >
+              <div className="space-y-1 px-4">
+                {/* Mobile Search */}
+                <div className="pb-3">
+                  <HeaderSearch fullWidth onNavigate={() => setMobileMenuOpen(false)} />
                 </div>
-                <div className="flex items-center gap-3">
-                  {headerSocials.map(({ name, url, icon: Icon }) => (
-                    <a
-                      key={name}
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={name}
-                      className="text-muted-foreground hover:text-primary"
+
+                {/* Utility links */}
+                <div className="mb-2 flex items-center justify-between rounded-xl bg-muted/40 px-3 py-2.5">
+                  <div className="flex items-center gap-4">
+                    <Link
+                      href="/nosotros"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-primary"
                     >
-                      <Icon className="h-4 w-4" />
-                    </a>
-                  ))}
-                </div>
-              </div>
-
-              {navigation.map((item) => {
-                const NavIcon = item.icon
-                return (
-                  <div key={item.name} className="rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between">
-                      <Link
-                        href={item.href}
-                        className="flex flex-1 items-center gap-2.5 py-3 px-4 text-base font-medium text-foreground transition-colors hover:bg-primary/5 hover:text-primary"
-                        onClick={() => setMobileMenuOpen(false)}
-                      >
-                        <NavIcon className="h-4 w-4 text-primary" />
-                        {item.name}
-                      </Link>
-                      {item.submenu && (
-                        <button
-                          onClick={() => setOpenSubmenu(openSubmenu === item.name ? null : item.name)}
-                          className="p-3 hover:bg-primary/5 rounded-lg transition-colors"
-                        >
-                          <ChevronDown
-                            className={`h-5 w-5 transition-transform duration-200 ${
-                              openSubmenu === item.name ? "rotate-180 text-primary" : "text-muted-foreground"
-                            }`}
-                          />
-                        </button>
-                      )}
-                    </div>
-
-                    <AnimatePresence>
-                      {item.submenu && openSubmenu === item.name && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          className="overflow-hidden bg-muted/20"
-                        >
-                          <div className="px-6 py-2 space-y-1 border-l-2 border-primary/20 ml-5 my-1 max-h-72 overflow-y-auto">
-                            {item.submenu.map((sub) => (
-                              <Link
-                                key={sub.name}
-                                href={sub.href}
-                                className="flex items-center justify-between gap-2 py-2 text-sm text-muted-foreground transition-colors hover:text-primary"
-                                onClick={() => setMobileMenuOpen(false)}
-                              >
-                                <span className="flex items-center gap-2">
-                                  <sub.icon className="h-4 w-4 text-primary/70" />
-                                  {sub.name}
-                                </span>
-                                {sub.badge && (
-                                  <span className="text-xs font-semibold text-primary">
-                                    {sub.badge}
-                                  </span>
-                                )}
-                              </Link>
-                            ))}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                      <Users className="h-4 w-4" />
+                      {tr.nav.about}
+                    </Link>
+                    <Link
+                      href="/contacto"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-primary"
+                    >
+                      <Mail className="h-4 w-4" />
+                      {tr.nav.contact}
+                    </Link>
                   </div>
-                )
-              })}
+                  <div className="flex items-center gap-2.5">
+                    {headerSocials.map(({ name, url, icon: Icon }) => (
+                      <a
+                        key={name}
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={name}
+                        className="text-muted-foreground transition-colors hover:text-primary"
+                      >
+                        <Icon className="h-4 w-4" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
 
-              {/* Mobile Language Switcher */}
-              <div className="mt-6 pt-5 border-t border-border/50">
-                <p className="text-xs font-medium uppercase tracking-widest text-primary mb-3 flex items-center gap-2 px-2">
-                  <Globe className="h-4 w-4" />
-                  {locale === "en" ? "Language" : "Idioma"}
-                </p>
-                <div className="grid grid-cols-3 gap-3">
-                  {languages.map((lang) => (
-                    <button
-                      key={lang.code}
-                      onClick={() => {
-                        setLocale(lang.code)
-                        setMobileMenuOpen(false)
-                      }}
-                      className={`flex items-center justify-center rounded-xl py-2.5 text-sm font-medium transition-all duration-200 ${
-                        locale === lang.code
-                          ? "bg-primary text-primary-foreground shadow-md"
-                          : "bg-muted/50 text-foreground hover:bg-muted"
-                      }`}
-                    >
-                      {lang.code.toUpperCase()}
-                    </button>
-                  ))}
+                {/* Home */}
+                <Link
+                  href="/"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-2.5 rounded-xl px-4 py-3 text-[15px] font-medium text-foreground transition-colors hover:bg-primary/5 hover:text-primary"
+                >
+                  <Home className="h-4 w-4 text-primary" />
+                  {tr.nav.home}
+                </Link>
+
+                {navigation.map((item) => {
+                  const NavIcon = item.icon
+                  const isOpen = openSubmenu === item.name
+                  return (
+                    <div key={item.name} className="rounded-xl">
+                      <div className="flex items-center">
+                        <Link
+                          href={item.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex flex-1 items-center gap-2.5 rounded-xl px-4 py-3 text-[15px] font-medium text-foreground transition-colors hover:bg-primary/5 hover:text-primary"
+                        >
+                          <NavIcon className="h-4 w-4 shrink-0 text-primary" />
+                          {item.name}
+                        </Link>
+                        {item.submenu && (
+                          <button
+                            type="button"
+                            aria-expanded={isOpen}
+                            aria-label={item.name}
+                            onClick={() => setOpenSubmenu(isOpen ? null : item.name)}
+                            className="mr-2 rounded-lg p-2 text-muted-foreground transition-colors hover:bg-primary/5 hover:text-primary"
+                          >
+                            <ChevronDown
+                              className={`h-5 w-5 transition-transform duration-200 ${
+                                isOpen ? "rotate-180 text-primary" : ""
+                              }`}
+                            />
+                          </button>
+                        )}
+                      </div>
+
+                      <AnimatePresence initial={false}>
+                        {item.submenu && isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                            className="overflow-hidden"
+                          >
+                            <div className="mx-3 mb-2 space-y-1 rounded-xl bg-muted/30 p-2">
+                              {item.isToursMega ? (
+                                <>
+                                  {tourCategories.map((cat) => {
+                                    const count = tours.filter(
+                                      (tItem) => tItem.category === cat.id
+                                    ).length
+                                    return (
+                                      <Link
+                                        key={cat.id}
+                                        href={`/tours?cat=${cat.id}`}
+                                        onClick={() => setMobileMenuOpen(false)}
+                                        className="flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-background hover:text-primary"
+                                      >
+                                        <span className="truncate">{cat.labels[locale]}</span>
+                                        <span className="shrink-0 rounded-full bg-background px-2 py-0.5 text-[11px] font-semibold text-primary">
+                                          {count}
+                                        </span>
+                                      </Link>
+                                    )
+                                  })}
+                                  <Link
+                                    href="/tours"
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="mt-1 flex items-center justify-center gap-1.5 rounded-lg bg-primary/10 px-3 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                                  >
+                                    {item.megaCta} ({tours.length})
+                                    <ArrowRight className="h-3.5 w-3.5" />
+                                  </Link>
+                                </>
+                              ) : (
+                                item.submenu.map((sub) => (
+                                  <Link
+                                    key={sub.name}
+                                    href={sub.href}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-background"
+                                  >
+                                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-background text-primary shadow-sm">
+                                      <sub.icon className="h-4 w-4" />
+                                    </div>
+                                    <div className="min-w-0 flex-1">
+                                      <p className="truncate text-sm font-medium text-foreground">
+                                        {sub.name}
+                                      </p>
+                                      <p className="truncate text-xs text-muted-foreground">
+                                        {sub.description}
+                                      </p>
+                                    </div>
+                                    {sub.badge && (
+                                      <span className="shrink-0 text-xs font-semibold text-primary">
+                                        {sub.badge}
+                                      </span>
+                                    )}
+                                  </Link>
+                                ))
+                              )}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  )
+                })}
+
+                {/* Mobile Language Switcher */}
+                <div className="mt-3 border-t border-border/50 px-2 pt-4">
+                  <p className="mb-2.5 flex items-center gap-2 px-1 text-xs font-medium uppercase tracking-widest text-primary">
+                    <Globe className="h-4 w-4" />
+                    {locale === "en" ? "Language" : "Idioma"}
+                  </p>
+                  <div className="grid grid-cols-3 gap-2">
+                    {languages.map((lang) => (
+                      <button
+                        key={lang.code}
+                        onClick={() => {
+                          setLocale(lang.code)
+                          setMobileMenuOpen(false)
+                        }}
+                        className={`rounded-xl py-2.5 text-sm font-medium transition-all duration-200 ${
+                          locale === lang.code
+                            ? "bg-primary text-primary-foreground shadow-md"
+                            : "bg-muted/50 text-foreground hover:bg-muted"
+                        }`}
+                      >
+                        {lang.code.toUpperCase()}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* CTA Buttons */}
+                <div className="mt-4 grid grid-cols-2 gap-2 px-2 pb-2">
+                  <Link href="/contacto" onClick={() => setMobileMenuOpen(false)}>
+                    <Button className="w-full rounded-xl bg-primary py-2.5 text-sm font-medium text-primary-foreground shadow-md">
+                      {tr.cta.contactUs}
+                    </Button>
+                  </Link>
+                  <a
+                    href="https://wa.me/51983076161"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+                  >
+                    <FaWhatsapp className="h-4 w-4 text-[#25D366]" />
+                    WhatsApp
+                  </a>
                 </div>
               </div>
-
-              <div className="pt-6">
-                <Link href="/contacto" onClick={() => setMobileMenuOpen(false)}>
-                  <Button className="w-full rounded-xl bg-primary py-5 text-base font-medium text-primary-foreground shadow-lg">
-                    {tr.cta.contactUs}
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </motion.header>
   )
 }

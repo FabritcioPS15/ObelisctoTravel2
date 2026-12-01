@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { Suspense } from "react"
 import type { Metadata } from "next"
 import { ArrowRight, BadgeCheck, ShieldCheck, Wallet } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -6,7 +7,7 @@ import { TourList } from "@/components/tours/tour-list"
 import { PageBanner } from "@/components/ui/page-banner"
 import { JsonLd } from "@/components/seo/json-ld"
 import { toursPageSchema } from "@/lib/seo/schema"
-import { siteConfig, whatsappUrl } from "@/lib/seo/site"
+import { siteConfig } from "@/lib/seo/site"
 
 const faqs: { question: string; answer: string }[] = [
   {
@@ -126,19 +127,11 @@ export default function ToursPage() {
       <JsonLd schema={toursPageSchema(faqs)} />
 
       {/* Hero */}
-      <PageBanner pageKey="tours" backgroundImage="https://images.unsplash.com/photo-1526392060635-9d6019884377?w=1920&q=80">
-        <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-          <Button size="lg" className="rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 px-8 h-14 text-base font-bold shadow-lg transition-transform hover:scale-105" asChild>
-            <a href={whatsappUrl("Hola, quiero reservar un tour en Ayacucho")} target="_blank" rel="noopener noreferrer">
-              Reservar ahora
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </a>
-          </Button>
-          <Button size="lg" variant="outline" className="rounded-xl border-white bg-transparent text-white hover:bg-white/10 px-8 h-14 text-base font-bold transition-transform hover:scale-105" asChild>
-            <Link href="/contacto">Consultar disponibilidad</Link>
-          </Button>
-        </div>
-      </PageBanner>
+      <PageBanner
+        pageKey="tours"
+        backgroundImage="https://images.unsplash.com/photo-1526392060635-9d6019884377?w=1920&q=80"
+        className="h-[35vh] min-h-[280px]"
+      />
 
       {/* Intro: búsquedas principales */}
       <section className="border-b border-border/50 bg-background py-16 lg:py-20">
@@ -190,7 +183,9 @@ export default function ToursPage() {
             </p>
           </div>
 
-          <TourList />
+          <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-muted/40" />}>
+            <TourList />
+          </Suspense>
         </div>
       </section>
 

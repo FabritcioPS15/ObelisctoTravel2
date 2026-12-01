@@ -201,7 +201,7 @@ export function TourDetailClient({ tour }: { tour: Tour }) {
               <div className="mb-8">
                 <p className="text-sm font-semibold text-muted-foreground uppercase tracking-widest mb-2">{label.price}</p>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-5xl font-extrabold text-foreground">S/ {tour.price}</span>
+                  <span className="text-5xl font-extrabold text-foreground">S/ {tour.price.toFixed(2)}</span>
                 </div>
                 <p className="text-sm text-muted-foreground mt-1">{label.perPerson}</p>
               </div>

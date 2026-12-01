@@ -22,10 +22,8 @@ export default function VuelosPage() {
     setIsSearching(true)
     setHasSearched(true)
 
-    // Simulate API call
     await new Promise((resolve) => setTimeout(resolve, 1500))
 
-    // Filter mock flights based on search params
     const filtered = mockFlights.filter(
       (flight) =>
         flight.originCode === params.origin &&
@@ -38,12 +36,16 @@ export default function VuelosPage() {
 
   return (
     <>
-      <PageBanner pageKey="vuelos" backgroundImage="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920&q=80" className="h-[45vh] min-h-[320px]" />
+      <PageBanner
+        pageKey="vuelos"
+        backgroundImage="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920&q=80"
+        className="h-[35vh] min-h-[280px]"
+      />
 
       <section className="py-12 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <FlightSearchForm onSearch={handleSearch} />
-          
+
           {hasSearched && (
             <FlightResults flights={searchResults} isSearching={isSearching} />
           )}

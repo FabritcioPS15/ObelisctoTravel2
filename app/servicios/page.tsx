@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { PageBanner } from "@/components/ui/page-banner"
@@ -6,76 +5,63 @@ import { PageBanner } from "@/components/ui/page-banner"
 export const metadata = {
   title: "Servicios de Turismo | Obelisco Travel – Transporte, Tours y Hoteles en Ayacucho",
   description:
-    "Ofrecemos transporte privado, tours guiados y reservas de hoteles en Ayacucho, Perú. Servicios integrales de turismo con atención personalizada y guías certificados.",
-  keywords: ["servicios turísticos Ayacucho", "transporte turístico Perú", "reservas hoteles Ayacucho", "tours guiados"],
+    "Ofrecemos servicios integrales de turismo en Ayacucho: transporte privado, tours guiados, hoteles y más. Personalizado para tu viaje.",
 }
 
 const services = [
   {
-    title: "Servicio de Transporte",
-    description: "Traslados seguros y confortables en vehículos modernos con conductor especializado. Recogemos en tu hotel, aeropuerto o terminal. Contamos con vans privadas, camionetas 4x4 y buses para grupos.",
-    features: ["Traslados aeropuerto", "Traslados interprovinciales", "Vehículos 4x4 para rutas de aventura", "Conductor guía bilingüe"],
-    image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800&q=80",
-    cta: "Reservar transporte",
-    href: "/servicios/transporte",
+    icon: ArrowRight,
+    title: "Transporte Privado",
+    description: "Vehículos modernos y cómodos para traslados en Ayacucho y alrededores. Conductor profesional y seguro.",
   },
   {
+    icon: ArrowRight,
     title: "Tours Guiados",
-    description: "Experiencias culturales, históricas y de aventura por los destinos más increíbles de Ayacucho y el Perú. Grupos pequeños y privados para garantizar la máxima atención.",
-    features: ["11 tours disponibles", "Grupos privados", "Guías Master certificados", "Seguro de viaje incluido"],
-    image: "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=800&q=80",
-    cta: "Ver todos los tours",
-    href: "/tours",
+    description: "Recorridos personalizados por los mejores sitios turísticos de Ayacucho con guías certificados.",
   },
   {
+    icon: ArrowRight,
     title: "Reservas de Hoteles",
-    description: "Te ayudamos a encontrar y reservar el alojamiento ideal según tu presupuesto y preferencias. Trabajamos con una red de hoteles, hostales y alojamientos boutique en toda la región.",
-    features: ["Hoteles boutique", "Hostales céntricos", "Lodges de aventura", "Negociamos la mejor tarifa"],
-    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80",
-    cta: "Ver hospedajes",
-    href: "/hoteles",
+    description: "Encuentra las mejores opciones de alojamiento en Ayacucho y alrededores. Te ayudamos a elegir.",
   },
 ]
 
 export default function ServiciosPage() {
   return (
     <>
-      <PageBanner pageKey="servicios" backgroundImage="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=1920&q=80" />
+      <PageBanner pageKey="servicios" backgroundImage="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=1920&q=80" className="h-[35vh] min-h-[280px]" />
 
       <section className="py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 lg:px-8 space-y-24">
-          {services.map((service, index) => (
-            <div key={service.title} className={`grid gap-12 lg:grid-cols-2 items-center ${index % 2 !== 0 ? "lg:grid-flow-dense" : ""}`}>
-              <div className={index % 2 !== 0 ? "lg:col-start-2" : ""}>
-                <h2 className="text-3xl font-bold tracking-tight text-foreground mb-4">{service.title}</h2>
-                <p className="text-lg text-muted-foreground leading-relaxed mb-6">{service.description}</p>
-                <ul className="space-y-2 mb-8">
-                  {service.features.map((f) => (
-                    <li key={f} className="flex items-center gap-3 text-sm text-foreground">
-                      <span className="h-2 w-2 rounded-full bg-primary flex-shrink-0" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90" asChild>
-                  <Link href={service.href}>{service.cta} <ArrowRight className="ml-2 h-4 w-4" /></Link>
-                </Button>
-              </div>
-              <div className={`relative h-80 rounded-2xl overflow-hidden shadow-lg ${index % 2 !== 0 ? "lg:col-start-1" : ""}`}>
-                <div className="absolute inset-0 bg-cover bg-center transition-transform duration-500 hover:scale-105" style={{ backgroundImage: `url(${service.image})` }} />
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+          <div className="text-center">
+            <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-foreground mb-6">
+              Nuestros Servicios de Turismo
+            </h1>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Ofrecemos soluciones integrales para tu viaje a Ayacucho. Desde transporte hasta alojamiento, todo coordinado para tu comodidad.
+            </p>
+          </div>
 
-      <section className="py-20 bg-primary">
-        <div className="mx-auto max-w-7xl px-4 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-primary-foreground md:text-4xl mb-4">¿Necesitas un servicio a medida?</h2>
-          <p className="text-lg text-primary-foreground/80 mb-8 max-w-xl mx-auto">Diseñamos paquetes completos con transporte, alojamiento y tours personalizados para grupos, familias y viajeros corporativos.</p>
-          <Button size="lg" variant="outline" className="border-primary-foreground bg-transparent text-primary-foreground hover:bg-primary-foreground/10 px-10" asChild>
-            <Link href="/contacto">Solicitar cotización</Link>
-          </Button>
+          <div className="grid gap-8 md:grid-cols-3">
+            {services.map(({ icon: Icon, title, description }) => (
+              <div key={title} className="rounded-2xl border border-border bg-muted/20 p-8 hover:border-primary/40 transition-colors">
+                <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Icon className="h-7 w-7" />
+                </div>
+                <h3 className="text-xl font-bold text-foreground mb-3">{title}</h3>
+                <p className="leading-relaxed text-muted-foreground">{description}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 h-12 text-base font-bold shadow-lg" asChild>
+              <a href="/contacto">Solicitar información</a>
+            </Button>
+            <Button size="lg" variant="outline" className="border-border bg-background text-foreground hover:bg-muted/50 px-8 h-12 text-base font-bold" asChild>
+              <a href="/tours">Ver tours disponibles</a>
+            </Button>
+          </div>
         </div>
       </section>
     </>

@@ -1,71 +1,67 @@
 "use client";
 
-import { Button } from "@/components/ui/button"
-import { ArrowRight, MessageCircle, Compass, ShieldCheck, MapPin, Clock } from "lucide-react"
+import { ArrowRight, MessageCircle, Compass, ShieldCheck, MapPin } from "lucide-react"
 import Link from "next/link"
 import { motion } from "framer-motion"
-import { useLang, type Locale } from "@/lib/store/lang"
-import { t } from "@/lib/i18n/translations"
+import { useEffect, useState } from "react"
+import { FaWhatsapp } from "react-icons/fa"
 
-const heroExtras: Record<
-  Locale,
-  {
-    badge: string
-    exploreTours: string
-    highlights: { icon: typeof Compass; text: string }[]
-  }
-> = {
-  es: {
-    badge: "Ayacucho, Perú • Agencia de Viajes Autorizada",
-    exploreTours: "Ver catálogo de tours",
-    highlights: [
-      { icon: Compass, text: "21+ Tours en Ayacucho" },
-      { icon: MapPin, text: "Paquetes con Hotel y Traslados" },
-      { icon: ShieldCheck, text: "Guías Oficiales Certificados" },
-      { icon: Clock, text: "Atención 8:00 a.m. – 8:30 p.m." },
-    ],
-  },
-  en: {
-    badge: "Ayacucho, Peru • Authorized Travel Agency",
-    exploreTours: "Explore tour catalog",
-    highlights: [
-      { icon: Compass, text: "21+ Tours in Ayacucho" },
-      { icon: MapPin, text: "Hotel & Transfer Packages" },
-      { icon: ShieldCheck, text: "Certified Official Guides" },
-      { icon: Clock, text: "Support 8:00 a.m. – 8:30 p.m." },
-    ],
-  },
-  pt: {
-    badge: "Ayacucho, Peru • Agência de Viagens Autorizada",
-    exploreTours: "Ver catálogo de tours",
-    highlights: [
-      { icon: Compass, text: "21+ Tours em Ayacucho" },
-      { icon: MapPin, text: "Pacotes com Hotel e Traslados" },
-      { icon: ShieldCheck, text: "Guias Oficiais Certificados" },
-      { icon: Clock, text: "Atendimento 8:00 – 20:30" },
-    ],
-  },
+interface HeroVariantProps {
+  variant: 'tours' | 'hotels' | 'packages' | 'contact';
 }
 
-export function HeroSection() {
-  const { locale } = useLang();
-  const translations = t(locale).homeHero;
-  const extras = heroExtras[locale];
+export function HeroSection({ variant = 'tours' }: HeroVariantProps) {
+  // Variants configuration with images
+  const variants: Record<string, { title: string; subtitle: string; image: string; icon?: React.ReactNode }> = {
+    tours: {
+      title: "Tours en Ayacucho",
+      subtitle: "Explora ruinas Wari, cascadas de Millpu y el centro histórico con guías certificados.",
+      image: "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=1920&q=80",
+      icon: <Compass className="h-6 w-6 text-primary" />,
+    },
+    hotels: {
+      title: "Hoteles en Ayacucho",
+      subtitle: "Descubre los mejores alojamientos con vistas a los Andes y comodidades modernas.",
+      image: "https://images.unsplash.com/photo-1587061949409-02df41d5e562?w=1920&q=80",
+      icon: <ShieldCheck className="h-6 w-6 text-primary" />,
+    },
+    packages: {
+      title: "Paquetes Todo Incluido",
+      subtitle: "Combinamos tours, alojamiento y transporte para una experiencia completa.",
+      image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1920&q=80",
+      icon: <MapPin className="h-6 w-6 text-primary" />,
+    },
+    contact: {
+      title: "Contáctanos Hoy",
+      subtitle: "Diseñamos itinerarios personalizados según tus necesidades y presupuesto.",
+      image: "https://images.unsplash.com/photo-1568454537842-d933259bb258?w=1920&q=80",
+      icon: <MessageCircle className="h-6 w-6 text-primary" />,
+    },
+  };
+
+  const current = variants[variant] || variants.tours;
 
   return (
-    <section className="relative min-h-[86vh] flex items-center overflow-hidden bg-primary">
+    <section className="relative flex min-h-[75vh] items-center overflow-hidden bg-primary sm:min-h-[70vh] lg:min-h-[78vh]">
       {/* Background Image */}
       <motion.div
-        initial={{ scale: 1.03 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 0.45, ease: "easeOut" }}
+        key={current.image}
+        initial={{ opacity: 0, scale: 1.06 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.9, ease: "easeOut" }}
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: "url('/HeroImage.jpeg')",
+          backgroundImage: `url('${current.image}')`,
         }}
       >
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/25" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
+        <motion.div
+          className="absolute inset-0 bg-gradient-to-r from-transparent via-secondary/20 to-transparent"
+          style={{ backgroundSize: "250% 100%" }}
+          animate={{ backgroundPosition: ["120% 0", "-120% 0"] }}
+          transition={{ duration: 7, repeat: Infinity, ease: "linear" }}
+        />
       </motion.div>
 
       {/* Decorative climber image overlay positioned on the right */}
@@ -80,100 +76,140 @@ export function HeroSection() {
       />
 
       {/* Content */}
-      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 py-20 lg:px-8">
-        <div className="max-w-3xl text-white">
-          <motion.div
-            initial={{ y: 10, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.25 }}
-            className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur-md border border-white/20 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-white/95 mb-6"
-          >
-            <span className="h-2 w-2 rounded-full bg-secondary" />
-            {extras.badge}
-          </motion.div>
+      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div key={variant} className="max-w-3xl text-white">
+          {current.icon && (
+            <motion.div
+              initial={{ y: -10, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.3, delay: 0.1 }}
+              className="mb-5"
+            >
+              {current.icon}
+            </motion.div>
+          )}
 
           <motion.h1
-            initial={{ y: 12, opacity: 0 }}
+            initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.28, delay: 0.04 }}
-            className="text-5xl sm:text-6xl lg:text-7xl font-normal leading-[0.98] tracking-wide text-balance drop-shadow-sm"
+            transition={{ duration: 0.4, delay: 0.15 }}
+            className="bg-gradient-to-r from-white via-white to-white/70 bg-clip-text text-4xl font-normal leading-[1.05] tracking-wide text-balance text-transparent drop-shadow-sm sm:text-5xl lg:text-6xl xl:text-7xl"
           >
-            {translations.title}
+            {current.title}
           </motion.h1>
 
           <motion.p
-            initial={{ y: 12, opacity: 0 }}
+            initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.28, delay: 0.08 }}
-            className="mt-6 max-w-2xl text-base sm:text-lg lg:text-xl font-light text-white/90 leading-relaxed"
+            transition={{ duration: 0.4, delay: 0.2 }}
+            className="mt-5 max-w-xl text-base font-light leading-relaxed text-white/90 sm:text-lg lg:text-xl"
           >
-            {translations.subtitle}
+            {current.subtitle}
           </motion.p>
 
           <motion.div
             initial={{ y: 10, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.28, delay: 0.12 }}
-            className="mt-9 flex flex-wrap items-center gap-4"
+            transition={{ duration: 0.3, delay: 0.25 }}
+            className="mt-8 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3"
           >
-            <Button
-              size="lg"
-              className="rounded-xl bg-secondary text-white hover:bg-secondary/90 px-8 h-13 text-base font-medium shadow-lg shadow-black/20 transition-all hover:scale-[1.02]"
-              asChild
+            <Link
+              href="/tours"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-secondary px-4 py-2 text-sm font-medium text-white transition-all hover:bg-secondary/90"
             >
-              <Link href="/tours">
-                {extras.exploreTours}
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
+              Ver Tours
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
 
-            <Button
-              size="lg"
-              variant="outline"
-              className="rounded-xl border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:text-white px-7 h-13 text-base font-medium transition-all"
-              asChild
+            <a
+              href="https://wa.me/51983076161"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/25 bg-white/5 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-sm transition-all hover:bg-white/15 hover:text-white"
             >
-              <Link href="/paquetes">
-                {translations.planButton}
-              </Link>
-            </Button>
-
-            <Button
-              size="lg"
-              variant="ghost"
-              className="rounded-xl text-white/90 hover:bg-white/10 hover:text-white px-5 h-13 text-base font-normal"
-              asChild
-            >
-              <a
-                href="https://wa.me/51983076161"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <MessageCircle className="mr-2 h-4 w-4 text-[#25D366]" />
-                {translations.whatsappButton}
-              </a>
-            </Button>
-          </motion.div>
-
-          {/* Trust / Highlights bar */}
-          <motion.div
-            initial={{ y: 10, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.28, delay: 0.16 }}
-            className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-8 border-t border-white/15"
-          >
-            {extras.highlights.map(({ icon: Icon, text }) => (
-              <div
-                key={text}
-                className="flex items-center gap-2.5 rounded-xl bg-black/25 backdrop-blur-sm border border-white/10 px-3.5 py-2.5 text-xs sm:text-sm font-normal text-white/90"
-              >
-                <Icon className="h-4 w-4 text-secondary shrink-0" />
-                <span>{text}</span>
-              </div>
-            ))}
+              <FaWhatsapp className="h-4 w-4 text-[#25D366]" />
+              WhatsApp
+            </a>
           </motion.div>
         </div>
       </div>
     </section>
   )
+}
+
+// Carousel Hero Component
+export function CarouselHero() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % 4);
+    }, 6000); // Change every 6 seconds
+    
+    return () => clearInterval(interval);
+  }, []);
+
+  const variants: Array<{ title: string; subtitle: string; image: string; icon?: React.ReactNode }> = [
+    {
+      title: "Tours en Ayacucho",
+      subtitle: "Explora ruinas Wari, cascadas de Millpu y el centro histórico con guías certificados.",
+      image: "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=1920&q=80",
+      icon: <Compass className="h-6 w-6 text-primary" />,
+    },
+    {
+      title: "Hoteles en Ayacucho",
+      subtitle: "Descubre los mejores alojamientos con vistas a los Andes y comodidades modernas.",
+      image: "https://images.unsplash.com/photo-1587061949409-02df41d5e562?w=1920&q=80",
+      icon: <ShieldCheck className="h-6 w-6 text-primary" />,
+    },
+    {
+      title: "Paquetes Todo Incluido",
+      subtitle: "Combinamos tours, alojamiento y transporte para una experiencia completa.",
+      image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1920&q=80",
+      icon: <MapPin className="h-6 w-6 text-primary" />,
+    },
+    {
+      title: "Contáctanos Hoy",
+      subtitle: "Diseñamos itinerarios personalizados según tus necesidades y presupuesto.",
+      image: "https://images.unsplash.com/photo-1568454537842-d933259bb258?w=1920&q=80",
+      icon: <MessageCircle className="h-6 w-6 text-primary" />,
+    },
+  ];
+
+  const currentVariant = variants[currentIndex];
+
+  return (
+    <div className="relative">
+      {/* Main Hero */}
+      <HeroSection variant={currentVariant.title.toLowerCase().replace(' ', '-') as HeroVariantProps['variant']} />
+
+      {/* Navigation Dots */}
+      <div className="absolute bottom-8 left-0 right-0 flex justify-center gap-3 z-20">
+        {variants.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => setCurrentIndex(index)}
+            className={`h-1.5 rounded-full transition-all duration-300 ${
+              currentIndex === index ? 'w-8 bg-white' : 'w-2 bg-white/40 hover:bg-white/60'
+            }`}
+          />
+        ))}
+      </div>
+
+      {/* Navigation Arrows */}
+      <button
+        onClick={() => setCurrentIndex((prev) => (prev - 1 + variants.length) % variants.length)}
+        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 rounded-full bg-black/50 p-3 text-white hover:bg-black/70 transition-all hidden lg:block"
+      >
+        <ArrowRight className="h-5 w-5 rotate-180" />
+      </button>
+
+      <button
+        onClick={() => setCurrentIndex((prev) => (prev + 1) % variants.length)}
+        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 rounded-full bg-black/50 p-3 text-white hover:bg-black/70 transition-all hidden lg:block"
+      >
+        <ArrowRight className="h-5 w-5" />
+      </button>
+    </div>
+  );
 }

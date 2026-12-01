@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useMemo } from "react"
+import { useMemo, useState } from "react"
 import { PageBanner } from "@/components/ui/page-banner"
 import { HotelsFilters } from "@/components/hoteles/hotels-filters"
 import { HotelCard } from "@/components/hoteles/hotel-card"
@@ -20,11 +20,14 @@ export default function HotelesPage() {
 
   return (
     <>
-      <PageBanner pageKey="hoteles" backgroundImage="https://images.unsplash.com/photo-1587061949409-02df41d5e562?w=1920&q=80" className="h-[50vh] min-h-[350px]" />
+      <PageBanner
+        pageKey="hoteles"
+        backgroundImage="https://images.unsplash.com/photo-1587061949409-02df41d5e562?w=1920&q=80"
+        className="h-[35vh] min-h-[280px]"
+      />
 
       <section className="py-12 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
-          {/* Filters */}
           <HotelsFilters
             selectedZone={selectedZone}
             selectedType={selectedType}
@@ -32,34 +35,18 @@ export default function HotelesPage() {
             onTypeChange={setSelectedType}
           />
 
-          {/* Results Count */}
-          <p className="mt-8 text-sm text-muted-foreground">
-            {filteredHotels.length} hospedaje{filteredHotels.length !== 1 ? "s" : ""}{" "}
-            encontrado{filteredHotels.length !== 1 ? "s" : ""}
-          </p>
-
-          {/* Hotels Grid */}
-          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredHotels.map((hotel) => (
-              <HotelCard key={hotel.id} hotel={hotel} />
-            ))}
-          </div>
-
-          {/* Empty State */}
-          {filteredHotels.length === 0 && (
-            <div className="mt-12 text-center">
-              <p className="text-lg text-muted-foreground">
-                No se encontraron hospedajes con los filtros seleccionados.
+          {filteredHotels.length > 0 ? (
+            <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {filteredHotels.map((hotel) => (
+                <HotelCard key={hotel.id} hotel={hotel} />
+              ))}
+            </div>
+          ) : (
+            <div className="mt-12 rounded-xl border border-border bg-muted/30 p-12 text-center">
+              <h2 className="text-lg font-semibold text-foreground">No hay alojamientos disponibles</h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Intenta seleccionar otra zona o tipo de alojamiento.
               </p>
-              <button
-                onClick={() => {
-                  setSelectedZone("Todos")
-                  setSelectedType("all")
-                }}
-                className="mt-4 text-primary hover:underline"
-              >
-                Limpiar filtros
-              </button>
             </div>
           )}
         </div>

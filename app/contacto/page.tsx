@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { ArrowRight, Mail, Phone, MapPin, Clock } from "lucide-react"
 import { ScrollAnimation } from "@/components/ui/scroll-animation"
 import { PageBanner } from "@/components/ui/page-banner"
@@ -6,71 +5,67 @@ import { ContactoForm } from "@/components/contacto/contacto-form"
 import { siteConfig, whatsappUrl } from "@/lib/seo/site"
 
 export const metadata = {
-  title: "Contáctenos | Obelisco Travel – Tours en Ayacucho, Perú",
+  title: "Contacto | Obelisco Travel – Reserva Tours y Servicios en Ayacucho",
   description:
-    "Comunícate con Obelisco Travel para reservar tours, paquetes turísticos y servicios de transporte en Ayacucho, Perú. Respondemos por WhatsApp, email y teléfono.",
-  keywords: ["contacto Obelisco Travel", "reservar tour Ayacucho", "agencia turismo Ayacucho contacto", "WhatsApp turismo Perú"],
+    "Contáctanos para reservar tours, hoteles o vuelos. Atendemos consultas por WhatsApp, email o formulario. Respuesta rápida y personalizada.",
 }
 
 const contactInfo = [
-  { icon: Phone, label: "Teléfono / WhatsApp", value: siteConfig.phone, href: whatsappUrl("Hola, quiero información sobre sus tours") },
-  { icon: Mail, label: "Email", value: siteConfig.email, href: `mailto:${siteConfig.email}` },
-  { icon: MapPin, label: "Dirección", value: `${siteConfig.address.street}, ${siteConfig.address.locality}, Perú`, href: "#" },
-  { icon: Clock, label: "Horario de atención", value: "Lun–Sáb: 8:00 am – 7:00 pm", href: "#" },
+  { icon: Phone, title: "Teléfono / WhatsApp", value: "+51 987 654 321" },
+  { icon: Mail, title: "Email", value: "info@obeliscotravel.pe" },
+  { icon: MapPin, title: "Ubicación", value: "Ayacucho, Perú" },
+  { icon: Clock, title: "Horario", value: "Lun - Dom: 8am - 8pm" },
 ]
 
 export default function ContactoPage() {
   return (
     <>
-      <PageBanner pageKey="contacto" backgroundImage="https://images.unsplash.com/photo-1568454537842-d933259bb258?w=1920&q=80" className="h-[45vh] min-h-[350px]" />
+      <PageBanner pageKey="contacto" backgroundImage="https://images.unsplash.com/photo-1568454537842-d933259bb258?w=1920&q=80" className="h-[35vh] min-h-[280px]" />
 
       <section className="py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-            {/* Form */}
-            <ScrollAnimation delay={0.1}>
-              <h2 className="text-2xl font-bold tracking-tight text-foreground mb-2">Envíanos un mensaje</h2>
-              <p className="text-muted-foreground mb-8">Cuéntanos sobre tu viaje ideal y te respondemos con una propuesta personalizada.</p>
+          <div className="grid gap-12 lg:grid-cols-2 items-start">
+            {/* Info */}
+            <div>
+              <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-6">
+                Contáctanos
+              </h1>
+              <p className="text-lg text-muted-foreground leading-relaxed mb-8">
+                Estamos aquí para ayudarte a planear tu viaje. Responde rápido a tus consultas y te ayudamos a elegir el tour, hotel o servicio ideal para ti.
+              </p>
 
-              <ContactoForm />
-            </ScrollAnimation>
-
-            {/* Contact Info */}
-            <ScrollAnimation delay={0.2} className="space-y-8">
-              <div>
-                <h2 className="text-2xl font-bold tracking-tight text-foreground mb-2">Información de contacto</h2>
-                <p className="text-muted-foreground">También puedes contactarnos directamente por cualquiera de estos medios.</p>
-              </div>
-
-              <div className="space-y-4">
-                {contactInfo.map((item) => (
-                  <a key={item.label} href={item.href} className="flex items-start gap-4 rounded-xl border border-border bg-card p-5 hover:border-primary transition-colors group">
-                    <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 group-hover:bg-primary/20 transition-colors">
-                      <item.icon className="h-5 w-5 text-primary" />
+              <div className="space-y-6">
+                {contactInfo.map(({ icon: Icon, title, value }) => (
+                  <ScrollAnimation key={title} delay={0.1}>
+                    <div className="flex items-start gap-4 p-5 rounded-xl border border-border bg-muted/30 hover:bg-muted/50 transition-colors">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                        <Icon className="h-6 w-6" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-foreground">{title}</p>
+                        <p className="text-base font-medium text-primary mt-1">{value}</p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">{item.label}</p>
-                      <p className="text-sm font-semibold text-foreground">{item.value}</p>
-                    </div>
-                  </a>
+                  </ScrollAnimation>
                 ))}
               </div>
 
-              {/* WhatsApp CTA */}
-              <div className="rounded-2xl bg-[#25D366]/10 border border-[#25D366]/30 p-6">
-                <h3 className="text-lg font-bold text-foreground mb-2">¿Prefieres WhatsApp?</h3>
-                <p className="text-sm text-muted-foreground mb-4">Escríbenos directamente y te respondemos al instante. ¡Es el método más rápido!</p>
+              <div className="mt-8 p-5 rounded-xl border border-border bg-muted/30">
+                <h3 className="text-sm font-semibold text-foreground mb-2">¿Prefieres hablar por WhatsApp?</h3>
                 <a
-                  href={whatsappUrl("Hola, quiero información sobre sus tours y servicios")}
+                  href={whatsappUrl("Hola, quiero información sobre un tour en Ayacucho")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#20b858] transition-colors"
+                  className="inline-flex items-center gap-2 text-primary font-semibold hover:underline"
                 >
-                  Escribir por WhatsApp
+                  Escríbenos ahora
                   <ArrowRight className="h-4 w-4" />
                 </a>
               </div>
-            </ScrollAnimation>
+            </div>
+
+            {/* Form */}
+            <ContactoForm />
           </div>
         </div>
       </section>
