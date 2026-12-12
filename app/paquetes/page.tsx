@@ -1,103 +1,69 @@
-import { ArrowRight, Star, CheckCircle } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import Link from "next/link"
+import { ArrowRight, Sparkles } from "lucide-react"
 import { PageBanner } from "@/components/ui/page-banner"
+import { PackageList } from "@/components/paquetes/package-list"
+import { ScrollAnimation } from "@/components/ui/scroll-animation"
 
 export const metadata = {
   title: "Paquetes Turísticos Ayacucho | Obelisco Travel – Todo Incluido",
   description:
-    "Descubre nuestros paquetes turísticos en Ayacucho. Combinamos tours, hoteles y transporte para una experiencia completa.",
+    "Paquetes turísticos todo incluido en Ayacucho: hotel, traslados y tours guiados en una sola reserva. Elige tu nivel de hotel y vive la experiencia completa.",
+  alternates: { canonical: "/paquetes" },
+  openGraph: {
+    type: "website",
+    locale: "es_PE",
+    url: "/paquetes",
+    siteName: "Obelisco Travel",
+    title: "Paquetes Turísticos Ayacucho | Obelisco Travel",
+    description:
+      "Hotel, traslados y tours guiados en una sola reserva. Paquetes todo incluido en Ayacucho.",
+  },
 }
-
-const packages = [
-  {
-    name: "City Tour + Hotel",
-    price: "S/ 120",
-    duration: "1 día",
-    description: "Explora el centro histórico de Ayacucho con guía oficial e incluye alojamiento en hotel cómodo.",
-    features: ["City Tour completo", "Hotel 3 estrellas", "Desayuno incluido", "Transporte privado"],
-  },
-  {
-    name: "Wari + Quinua Experience",
-    price: "S/ 180",
-    duration: "2 días",
-    description: "Vive la cultura Wari y visita el sitio arqueológico de Quinua con guía especializado.",
-    features: ["Ruinas Wari", "Quinua", "Almuerzo tradicional", "Alojamiento incluido"],
-  },
-  {
-    name: "Aventura Millpu",
-    price: "S/ 150",
-    duration: "1 día",
-    description: "Descubre las cascadas de Millpu y el volcán Nevado con guía experto en seguridad.",
-    features: ["Cascadas Millpu", "Nevado", "Equipo de seguridad", "Fotografía profesional"],
-  },
-]
 
 export default function PaquetesPage() {
   return (
     <>
-      <PageBanner pageKey="paquetes" backgroundImage="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1920&q=80" className="h-[35vh] min-h-[280px]" />
+      <PageBanner
+        pageKey="paquetes"
+        backgroundImage="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1920&q=80"
+        className="h-[35vh] min-h-[280px]"
+      />
 
       <section className="py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-4 lg:px-8 space-y-16">
-          {/* Hero */}
-          <div className="text-center max-w-3xl mx-auto">
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-6">
-              Paquetes Turísticos en Ayacucho
+        <div className="mx-auto max-w-[1400px] px-4 lg:px-8">
+          <ScrollAnimation className="mb-12 max-w-3xl">
+            <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-secondary/15 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-secondary">
+              <Sparkles className="h-3.5 w-3.5" />
+              Todo incluido
+            </span>
+            <h1 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+              Paquetes turísticos en Ayacucho
             </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Combinamos lo mejor de Ayacucho en paquetes todo incluido. Tours, alojamiento y transporte coordinados para tu comodidad.
+            <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
+              Combinamos hotel, traslados y tours guiados en una sola reserva.
+              Elige tu nivel de alojamiento y vive la experiencia completa sin
+              preocuparte por la logística.
             </p>
-          </div>
+          </ScrollAnimation>
 
-          {/* Packages Grid */}
-          <div className="grid gap-8 md:grid-cols-3">
-            {packages.map((pkg) => (
-              <div key={pkg.name} className="rounded-2xl border border-border bg-card p-6 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-                {/* Header */}
-                <div className="mb-4 flex items-center justify-between">
-                  <h3 className="text-xl font-bold text-foreground">{pkg.name}</h3>
-                  <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-                    {pkg.duration}
-                  </span>
-                </div>
+          <PackageList />
 
-                {/* Price */}
-                <div className="mb-4 flex items-baseline gap-2">
-                  <span className="text-3xl font-bold text-primary">{pkg.price}</span>
-                  <span className="text-sm text-muted-foreground">/ persona</span>
-                </div>
-
-                {/* Description */}
-                <p className="mb-6 text-sm leading-relaxed text-muted-foreground">{pkg.description}</p>
-
-                {/* Features */}
-                <ul className="space-y-2 mb-6">
-                  {pkg.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-2 text-sm text-foreground">
-                      <CheckCircle className="h-4 w-4 text-primary shrink-0" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-
-                {/* CTA */}
-                <Button size="lg" className="w-full bg-primary text-primary-foreground hover:bg-primary/90 h-11" asChild>
-                  <a href="/contacto">Reservar ahora</a>
-                </Button>
-              </div>
-            ))}
-          </div>
-
-          {/* CTA */}
-          <div className="text-center rounded-xl border border-border bg-muted/30 p-8">
-            <h2 className="text-xl font-bold text-foreground mb-3">¿No encuentras el paquete ideal?</h2>
-            <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
-              Diseñamos paquetes personalizados según tus necesidades y presupuesto.
+          <ScrollAnimation className="mt-16 rounded-2xl border border-border bg-muted/30 p-8 text-center md:p-10">
+            <h2 className="text-xl font-bold text-foreground md:text-2xl">
+              ¿No encuentras el paquete ideal?
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
+              Diseñamos paquetes personalizados según tus fechas, número de
+              viajeros y presupuesto.
             </p>
-            <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 px-10 h-12 text-base font-bold shadow-lg" asChild>
-              <a href="/contacto">Crea tu paquete personalizado</a>
-            </Button>
-          </div>
+            <Link
+              href="/contacto"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              Crear mi paquete personalizado
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </ScrollAnimation>
         </div>
       </section>
     </>

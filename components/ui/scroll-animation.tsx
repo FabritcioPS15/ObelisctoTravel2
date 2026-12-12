@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ReactNode } from "react";
 
 interface ScrollAnimationProps {
@@ -16,6 +16,7 @@ export function ScrollAnimation({
   delay = 0,
   direction = "up",
 }: ScrollAnimationProps) {
+  const reduceMotion = useReducedMotion();
   const directions = {
     up: { y: 14, x: 0 },
     down: { y: -14, x: 0 },
@@ -23,6 +24,10 @@ export function ScrollAnimation({
     right: { x: -14, y: 0 },
     none: { x: 0, y: 0 },
   };
+
+  if (reduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
 
   return (
     <motion.div

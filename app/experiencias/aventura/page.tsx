@@ -1,5 +1,6 @@
 import { AventuraHero } from "@/components/aventura/aventura-hero"
 import { ModalitiesGrid } from "@/components/aventura/modalities-grid"
+import { ScrollAnimation } from "@/components/ui/scroll-animation"
 
 export const metadata = {
   title: "Aventura | Obelisco Travel",
@@ -11,7 +12,9 @@ export default function AventuraPage() {
   return (
     <>
       <AventuraHero />
-      <ModalitiesGrid />
+      <ScrollAnimation>
+        <ModalitiesGrid />
+      </ScrollAnimation>
     </>
   )
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Bebas_Neue, Rubik } from 'next/font/google'
+import { DM_Sans, Playfair_Display } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { Header } from '@/components/layout/header'
 import { SiteBreadcrumb } from '@/components/layout/site-breadcrumb'
@@ -10,8 +10,8 @@ import { organizationSchema, webSiteSchema } from '@/lib/seo/schema'
 import { siteConfig } from '@/lib/seo/site'
 import './globals.css'
 
-const bebasNeue = Bebas_Neue({ subsets: ['latin'], weight: '400', variable: '--font-bebas-neue' });
-const rubik = Rubik({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'], variable: '--font-rubik' });
+const playfairDisplay = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair' });
+const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -55,11 +55,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className="bg-background">
-      <body className={`${rubik.variable} ${bebasNeue.variable} font-sans antialiased`}>
+      <body className={`${dmSans.variable} ${playfairDisplay.variable} font-sans antialiased`}>
         <JsonLd schema={[organizationSchema, webSiteSchema]} />
         <Header />
         <main className="min-h-screen">
-          <div className="pt-24 lg:pt-28">
+          <div className="pt-[7.5rem] lg:pt-[7.5rem]">
             <SiteBreadcrumb />
           </div>
           {children}

@@ -1,5 +1,6 @@
 import { GuidesHero } from "@/components/guias/guides-hero"
 import { GuideCard } from "@/components/guias/guide-card"
+import { ScrollAnimation } from "@/components/ui/scroll-animation"
 import { CertificationsSection } from "@/components/guias/certifications-section"
 import { guides } from "@/lib/data/guides"
 
@@ -15,6 +16,7 @@ export default function GuiasPage() {
       <GuidesHero />
 
       {/* Guides Grid */}
+      <ScrollAnimation>
       <section className="py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -24,6 +26,7 @@ export default function GuiasPage() {
           </div>
         </div>
       </section>
+      </ScrollAnimation>
 
       <CertificationsSection />
     </>

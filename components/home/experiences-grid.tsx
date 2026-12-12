@@ -1,21 +1,33 @@
 "use client";
 
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
-import { experiences } from "@/lib/data/experiences"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { tours, tourCategories } from "@/lib/data/tours"
 import { ScrollAnimation } from "@/components/ui/scroll-animation"
 import { useLang } from "@/lib/store/lang"
 import { t } from "@/lib/i18n/translations"
+
+const FALLBACK_IMAGE =
+  "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=800&q=80"
 
 export function ExperiencesGrid() {
   const { locale } = useLang();
   const translations = t(locale).experiencesGrid;
 
+  const categories = tourCategories.map((cat) => {
+    const categoryTours = tours.filter((tour) => tour.category === cat.id)
+    return {
+      ...cat,
+      count: categoryTours.length,
+      image: categoryTours[0]?.image || FALLBACK_IMAGE,
+    }
+  })
+
   return (
     <section className="py-20 lg:py-28 bg-muted/30">
-      <div className="mx-auto max-w-7xl px-4 lg:px-8">
+      <div className="mx-auto max-w-[1400px] px-4 lg:px-8">
         {/* Header */}
-        <div className="flex items-end justify-between mb-12">
+        <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
               {translations.title}
@@ -25,130 +37,68 @@ export function ExperiencesGrid() {
             </p>
           </div>
           <Link
-            href="/experiencias"
-            className="hidden sm:flex items-center text-sm font-medium text-primary hover:underline"
+            href="/tours"
+            className="inline-flex w-fit items-center text-sm font-medium text-primary hover:underline"
           >
             {translations.viewAll}
             <ArrowRight className="ml-1 h-4 w-4" />
           </Link>
         </div>
 
-        {/* Grid - Bento Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Large Card - Tours Privados */}
-          <ScrollAnimation delay={0.1} className="lg:row-span-2">
-            <div className="group relative overflow-hidden rounded-xl bg-foreground h-full">
-              <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-                style={{ backgroundImage: `url(${experiences[0].image})` }}
+        {/* Categories Grid */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {categories.map((cat, index) => (
+            <ScrollAnimation key={cat.id} delay={0.05 * index} className="h-full">
+              <Link
+                href={`/tours?cat=${cat.id}`}
+                className="group relative flex h-full min-h-[260px] flex-col justify-end overflow-hidden rounded-2xl bg-foreground"
               >
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-              </div>
-              <div className="relative flex h-full min-h-[400px] lg:min-h-[500px] flex-col justify-end p-6">
-                <span className="mb-2 inline-block w-fit rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-foreground">
-                  {experiences[0].category}
-                </span>
-                <h3 className="text-2xl font-bold text-white">{experiences[0].title}</h3>
-                <p className="mt-2 text-sm text-white/80">{experiences[0].description}</p>
-                <Link
-                  href={experiences[0].href}
-                  className="mt-4 flex items-center text-sm font-medium text-primary hover:underline"
-                >
-                  {translations.viewMore}
-                  <ArrowRight className="ml-1 h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-          </ScrollAnimation>
+                <div
+                  className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-110"
+                  style={{ backgroundImage: `url(${cat.image})` }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10 transition-opacity duration-300 group-hover:from-black/90" />
 
-          {/* Aventura */}
-          <ScrollAnimation delay={0.2} className="h-full">
-            <div className="group relative overflow-hidden rounded-xl bg-foreground h-full">
-              <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-                style={{ backgroundImage: `url(${experiences[1].image})` }}
-              >
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-              </div>
-              <div className="relative flex h-full min-h-[240px] flex-col justify-end p-6">
-                <span className="mb-2 inline-block w-fit rounded-full bg-white/20 px-3 py-1 text-xs font-medium text-white">
-                  {experiences[1].category}
-                </span>
-                <h3 className="text-xl font-bold text-white">{experiences[1].title}</h3>
-                <Link
-                  href={experiences[1].href}
-                  className="mt-3 flex items-center text-sm font-medium text-primary hover:underline"
-                >
-                  {translations.viewMore}
-                  <ArrowRight className="ml-1 h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-          </ScrollAnimation>
+                <div className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:opacity-100">
+                  <ArrowUpRight className="h-4 w-4" />
+                </div>
 
-          {/* Cultura Viva */}
-          <ScrollAnimation delay={0.3} className="h-full">
-            <div className="group relative overflow-hidden rounded-xl bg-foreground h-full">
-              <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-                style={{ backgroundImage: `url(${experiences[2].image})` }}
-              >
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-              </div>
-              <div className="relative flex h-full min-h-[240px] flex-col justify-end p-6">
-                <span className="mb-2 inline-block w-fit rounded-full bg-white/20 px-3 py-1 text-xs font-medium text-white">
-                  {experiences[2].category}
-                </span>
-                <h3 className="text-xl font-bold text-white">{experiences[2].title}</h3>
-                <Link
-                  href={experiences[2].href}
-                  className="mt-3 flex items-center text-sm font-medium text-primary hover:underline"
-                >
-                  {translations.viewMore}
-                  <ArrowRight className="ml-1 h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-          </ScrollAnimation>
+                <div className="relative flex flex-col p-5">
+                  <span className="mb-2 inline-flex w-fit items-center rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+                    {cat.count} {cat.count === 1 ? "tour" : "tours"}
+                  </span>
+                  <h3 className="text-lg font-bold leading-snug text-white">
+                    {cat.labels[locale]}
+                  </h3>
+                  <p className="mt-1 line-clamp-2 text-sm text-white/75">
+                    {cat.tagline[locale]}
+                  </p>
+                  <span className="mt-3 inline-flex items-center text-sm font-medium text-secondary transition-colors group-hover:text-white">
+                    {translations.viewMore}
+                    <ArrowRight className="ml-1 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </Link>
+            </ScrollAnimation>
+          ))}
 
-          {/* Refugios - Spans 2 columns on large screens */}
-          <ScrollAnimation delay={0.4} className="lg:col-span-2 h-full">
-            <div className="group relative overflow-hidden rounded-xl bg-foreground h-full">
-              <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-                style={{ backgroundImage: `url(${experiences[3].image})` }}
-              >
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-              </div>
-              <div className="relative flex h-full min-h-[280px] flex-col justify-end p-6">
-                <span className="mb-2 inline-block w-fit rounded-full bg-white/20 px-3 py-1 text-xs font-medium text-white">
-                  {experiences[3].category}
-                </span>
-                <h3 className="text-2xl font-bold text-white">{experiences[3].title}</h3>
-                <p className="mt-2 max-w-md text-sm text-white/80">
-                  {experiences[3].description}
-                </p>
-                <Link
-                  href={experiences[3].href}
-                  className="mt-4 flex items-center text-sm font-medium text-primary hover:underline"
-                >
-                  {translations.viewMore}
-                  <ArrowRight className="ml-1 h-4 w-4" />
-                </Link>
-              </div>
-            </div>
+          {/* View all tours card */}
+          <ScrollAnimation delay={0.4} className="h-full">
+            <Link
+              href="/tours"
+              className="group flex h-full min-h-[260px] flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-primary/30 bg-primary/5 p-6 text-center transition-all duration-300 hover:border-primary/60 hover:bg-primary/10"
+            >
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform duration-300 group-hover:scale-110">
+                <ArrowRight className="h-5 w-5" />
+              </span>
+              <span className="text-base font-semibold text-foreground">
+                {tours.length} tours
+              </span>
+              <span className="text-sm text-muted-foreground">
+                {translations.viewAll}
+              </span>
+            </Link>
           </ScrollAnimation>
-        </div>
-
-        {/* Mobile "Ver todas" link */}
-        <div className="mt-8 sm:hidden">
-          <Link
-            href="/experiencias"
-            className="flex items-center justify-center text-sm font-medium text-primary hover:underline"
-          >
-            {translations.viewAll}
-            <ArrowRight className="ml-1 h-4 w-4" />
-          </Link>
         </div>
       </div>
     </section>

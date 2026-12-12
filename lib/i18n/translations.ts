@@ -8,6 +8,7 @@ const es = {
     services: "Servicios",
     packages: "Paquetes Turísticos",
     tours: "Tours",
+    destinos: "Destinos",
     flights: "Vuelos",
     contact: "Contáctenos",
   },
@@ -35,6 +36,7 @@ const es = {
   cta: {
     bookNow: "Reservar ahora",
     contactUs: "Contáctenos",
+    quoteTrip: "Cotizar viaje",
     viewAll: "Ver todos",
     customize: "Personalizar",
   },
@@ -84,6 +86,11 @@ const es = {
     vuelos: {
       title: "Tu puerta de entrada a Ayacucho",
       subtitle: "Encuentra los mejores vuelos para comenzar tu aventura en los Andes. Te ayudamos a planificar tu llegada.",
+    },
+    destinos: {
+      badge: "Destinos de Ayacucho",
+      title: "Destinos que inspiran",
+      subtitle: "Siete universos en uno solo: cascadas, abismos, historia milenaria y naturaleza andina. Elige tu próximo destino y déjanos guiarte.",
     },
   },
   footer: {
@@ -167,6 +174,7 @@ export const uiT = {
       services: "Services",
       packages: "Tour Packages",
       tours: "Tours",
+      destinos: "Destinations",
       flights: "Flights",
       contact: "Contact Us",
     },
@@ -194,6 +202,7 @@ export const uiT = {
     cta: {
       bookNow: "Book now",
       contactUs: "Contact us",
+      quoteTrip: "Quote your trip",
       viewAll: "View all",
       customize: "Customize",
     },
@@ -242,6 +251,11 @@ export const uiT = {
       vuelos: {
         title: "Your gateway to Ayacucho",
         subtitle: "Find the best flights to start your adventure in the Andes. We help you plan your arrival.",
+      },
+      destinos: {
+        badge: "Destinations of Ayacucho",
+        title: "Destinations that inspire",
+        subtitle: "Seven worlds in one: waterfalls, abysses, millennial history and Andean nature. Choose your next destination and let us guide you.",
       },
     },
     footer: {
@@ -321,6 +335,7 @@ export const uiT = {
       services: "Serviços",
       packages: "Pacotes Turísticos",
       tours: "Tours",
+      destinos: "Destinos",
       flights: "Voos",
       contact: "Fale Conosco",
     },
@@ -348,6 +363,7 @@ export const uiT = {
     cta: {
       bookNow: "Reservar agora",
       contactUs: "Fale conosco",
+      quoteTrip: "Cotar viagem",
       viewAll: "Ver todos",
       customize: "Personalizar",
     },
@@ -396,6 +412,11 @@ export const uiT = {
       vuelos: {
         title: "Sua porta de entrada para Ayacucho",
         subtitle: "Encontre os melhores voos para começar sua aventura nos Andes. Ajudamos a planejar sua chegada.",
+      },
+      destinos: {
+        badge: "Destinos de Ayacucho",
+        title: "Destinos que inspiram",
+        subtitle: "Sete mundos em um só: cachoeiras, abismos, história milenar e natureza andina. Escolha seu próximo destino e deixe-nos guiá-lo.",
       },
     },
     footer: {

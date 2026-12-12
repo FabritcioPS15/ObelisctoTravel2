@@ -12,7 +12,8 @@ type PageBannerKey =
   | "tours"
   | "contacto"
   | "hoteles"
-  | "vuelos";
+  | "vuelos"
+  | "destinos";
 
 interface PageBannerProps {
   pageKey: PageBannerKey;

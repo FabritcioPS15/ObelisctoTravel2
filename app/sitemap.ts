@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: absoluteUrl("/tours"), lastModified: now, changeFrequency: "weekly", priority: 1 },
+    { url: absoluteUrl("/destinos"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: absoluteUrl("/paquetes"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: absoluteUrl("/servicios"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("/servicios/transporte"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },

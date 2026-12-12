@@ -3,6 +3,7 @@
 import { Building2, Clock, CheckCircle, Info, Phone } from "lucide-react"
 import { useLang, type Locale } from "@/lib/store/lang"
 import { packageHotels, packageTerms } from "@/lib/data/packages"
+import { siteConfig, whatsappUrl } from "@/lib/seo/site"
 
 const ui: Record<
   Locale,
@@ -127,20 +128,20 @@ export function PackagesGeneralInfo() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href="https://wa.me/51983076161"
+              href={whatsappUrl()}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
             >
-              +51 983 076 161
+              {siteConfig.phone}
             </a>
             <a
-              href="https://wa.me/51940253243"
+              href={`https://wa.me/${siteConfig.whatsappSecondary}`}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-xl border border-primary/30 bg-background px-4 py-2 text-sm font-semibold text-foreground hover:bg-muted transition-colors"
             >
-              +51 940 253 243
+              {siteConfig.phoneSecondary}
             </a>
           </div>
         </div>

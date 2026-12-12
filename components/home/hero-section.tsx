@@ -5,6 +5,7 @@ import Link from "next/link"
 import { motion } from "framer-motion"
 import { useEffect, useState } from "react"
 import { FaWhatsapp } from "react-icons/fa"
+import { whatsappUrl } from "@/lib/seo/site"
 
 interface HeroVariantProps {
   variant: 'tours' | 'hotels' | 'packages' | 'contact';
@@ -122,7 +123,7 @@ export function HeroSection({ variant = 'tours' }: HeroVariantProps) {
             </Link>
 
             <a
-              href="https://wa.me/51983076161"
+              href={whatsappUrl()}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/25 bg-white/5 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-sm transition-all hover:bg-white/15 hover:text-white"

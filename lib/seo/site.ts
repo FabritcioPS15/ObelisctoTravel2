@@ -7,8 +7,10 @@ export const siteConfig = {
   title: "Obelisco Travel | Tours Privados y Aventura en Ayacucho, Perú",
   description:
     "Agencia de tours en Ayacucho, Perú. Tours privados, City Tour, sitios Wari, Vilcashuamán, cascadas y aventura con guías certificados. Precios claros y reserva por WhatsApp.",
-  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+51 999 999 999",
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "51999999999",
+  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+51 983 076 161",
+  phoneSecondary: process.env.NEXT_PUBLIC_CONTACT_PHONE_2 || "+51 940 253 243",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "51983076161",
+  whatsappSecondary: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER_2 || "51940253243",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@obeliscotravel.pe",
   address: {
     street: process.env.NEXT_PUBLIC_CONTACT_STREET || "Jr. Lima 123",

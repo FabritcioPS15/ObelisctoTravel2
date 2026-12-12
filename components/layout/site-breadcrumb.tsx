@@ -43,6 +43,7 @@ export function SiteBreadcrumb() {
     "/servicios/transporte": tr.transporte.heroBadge,
     "/paquetes": tr.nav.packages,
     "/tours": tr.nav.tours,
+    "/destinos": tr.nav.destinos,
     "/vuelos": tr.nav.flights,
     "/contacto": tr.nav.contact,
     "/hoteles": locale === "en" ? "Hotels" : locale === "pt" ? "Hotéis" : "Hoteles",
@@ -76,20 +77,22 @@ export function SiteBreadcrumb() {
   ]
 
   return (
-    <div className="border-b border-border/60 bg-background/90">
+    <div className="border-b border-secondary/20 bg-secondary/10">
       <div className="mx-auto max-w-[1400px] px-4 py-3 sm:px-6 lg:px-8">
         <Breadcrumb>
-          <BreadcrumbList className="gap-1.5 text-sm sm:gap-2.5">
+          <BreadcrumbList className="flex-nowrap gap-2 overflow-x-auto text-sm font-medium text-foreground/80 [scrollbar-width:none] sm:gap-2.5 [&::-webkit-scrollbar]:hidden">
             {items.map((item, index) => (
               <Fragment key={`${item.label}-${index}`}>
                 {index > 0 && <BreadcrumbSeparator />}
-                <BreadcrumbItem>
+                <BreadcrumbItem className="shrink-0 whitespace-nowrap">
                   {item.href ? (
-                    <BreadcrumbLink asChild className="font-medium">
+                    <BreadcrumbLink asChild className="font-semibold text-primary/90 transition-colors hover:text-primary">
                       <Link href={item.href}>{item.label}</Link>
                     </BreadcrumbLink>
                   ) : (
-                    <BreadcrumbPage>{item.label}</BreadcrumbPage>
+                    <BreadcrumbPage className="font-bold text-foreground">
+                      {item.label}
+                    </BreadcrumbPage>
                   )}
                 </BreadcrumbItem>
               </Fragment>

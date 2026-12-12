@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react"
 import { PageBanner } from "@/components/ui/page-banner"
+import { ScrollAnimation } from "@/components/ui/scroll-animation"
 import { HotelsFilters } from "@/components/hoteles/hotels-filters"
 import { HotelCard } from "@/components/hoteles/hotel-card"
 import { hotels } from "@/lib/data/hotels"
@@ -26,6 +27,7 @@ export default function HotelesPage() {
         className="h-[35vh] min-h-[280px]"
       />
 
+      <ScrollAnimation>
       <section className="py-12 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <HotelsFilters
@@ -51,6 +53,7 @@ export default function HotelesPage() {
           )}
         </div>
       </section>
+      </ScrollAnimation>
     </>
   )
 }

@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useState, useEffect } from "react"
 import {
   Menu,
@@ -30,7 +31,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { useLang, type Locale } from "@/lib/store/lang"
 import { t } from "@/lib/i18n/translations"
-import { siteConfig } from "@/lib/seo/site"
+import { siteConfig, whatsappUrl } from "@/lib/seo/site"
 import { packages } from "@/lib/data/packages"
 import { tours, tourCategories, type TourCategory } from "@/lib/data/tours"
 import { HeaderSearch } from "@/components/layout/header-search"
@@ -61,8 +62,48 @@ interface NavItem {
   submenu?: SubmenuItem[]
 }
 
+function FlagIcon({ code, className = "h-3.5 w-5" }: { code: Locale; className?: string }) {
+  if (code === "es") {
+    // Perú — tribanda vertical rojo-blanco-rojo
+    return (
+      <svg viewBox="0 0 30 20" className={`${className} rounded-[3px]`} aria-hidden="true">
+        <rect width="10" height="20" fill="#D91023" />
+        <rect x="10" width="10" height="20" fill="#FFFFFF" />
+        <rect x="20" width="10" height="20" fill="#D91023" />
+      </svg>
+    )
+  }
+  if (code === "en") {
+    // EE.UU. — simplificada
+    return (
+      <svg viewBox="0 0 30 20" className={`${className} rounded-[3px]`} aria-hidden="true">
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+          <rect
+            key={i}
+            y={i * (20 / 7)}
+            width="30"
+            height={20 / 14}
+            fill={i % 2 === 0 ? "#B22234" : "#FFFFFF"}
+          />
+        ))}
+        <rect width="12" height="10" fill="#3C3B6E" />
+      </svg>
+    )
+  }
+  // Brasil
+  return (
+    <svg viewBox="0 0 30 20" className={`${className} rounded-[3px]`} aria-hidden="true">
+      <rect width="30" height="20" fill="#009C3B" />
+      <polygon points="15,1 29,10 15,19 1,10" fill="#FFDF00" />
+      <circle cx="15" cy="10" r="4.5" fill="#002776" />
+    </svg>
+  )
+}
+
 export function Header() {
   const { locale, setLocale } = useLang()
+  const pathname = usePathname()
+  const isActive = (href: string) => href !== "/" && pathname.startsWith(href)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [openSubmenu, setOpenSubmenu] = useState<string | null>(null)
   const [activeTourCat, setActiveTourCat] = useState<TourCategory>(tourCategories[0].id)
@@ -244,13 +285,13 @@ export function Header() {
             </Link>
             <span className="hidden md:inline text-white/25">|</span>
             <a
-              href="https://wa.me/51983076161"
+              href={whatsappUrl()}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden md:inline-flex items-center gap-1.5 text-white/80 hover:text-secondary transition-colors"
             >
               <Phone className="h-3.5 w-3.5 text-secondary" />
-              +51 983 076 161
+              {siteConfig.phone}
             </a>
           </div>
 
@@ -309,9 +350,13 @@ export function Header() {
                   <Link
                     href={item.href}
                     className={`group relative flex items-center gap-1.5 text-sm font-medium transition-colors ${
-                      scrolled
-                        ? "text-white/85 hover:text-white"
-                        : "text-muted-foreground hover:text-foreground"
+                      isActive(item.href)
+                        ? scrolled
+                          ? "text-secondary"
+                          : "text-primary"
+                        : scrolled
+                          ? "text-white/85 hover:text-white"
+                          : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     <NavIcon
@@ -330,9 +375,9 @@ export function Header() {
                       />
                     )}
                     <span
-                      className={`absolute -bottom-1 left-0 h-[2px] w-0 transition-all duration-200 ease-out group-hover:w-full ${
-                        scrolled ? "bg-secondary" : "bg-primary"
-                      }`}
+                      className={`absolute -bottom-1 left-0 h-[2px] transition-all duration-200 ease-out ${
+                        isActive(item.href) ? "w-full" : "w-0 group-hover:w-full"
+                      } ${scrolled ? "bg-secondary" : "bg-primary"}`}
                     />
                   </Link>
 
@@ -340,18 +385,18 @@ export function Header() {
                   <AnimatePresence>
                     {item.submenu && openSubmenu === item.name && (
                       <motion.div
-                        initial={{ opacity: 0, y: 6, scale: 0.97 }}
+                        initial={{ opacity: 0, y: 10, scale: 0.97 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 6, scale: 0.97 }}
-                        transition={{ duration: 0.15 }}
-                        className={`absolute left-1/2 -translate-x-1/2 top-full pt-2 z-50 ${
+                        exit={{ opacity: 0, y: 10, scale: 0.97 }}
+                        transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                        className={`absolute left-1/2 -translate-x-1/2 top-full origin-top pt-2.5 z-50 ${
                           item.isToursMega
                             ? "w-[min(92vw,860px)]"
                             : "w-[min(92vw,680px)]"
                         }`}
                       >
                         {item.isToursMega ? (
-                          <div className="bg-background/95 backdrop-blur-xl border border-border/50 rounded-2xl shadow-2xl overflow-hidden flex text-foreground">
+                          <div className="bg-background/95 backdrop-blur-xl border border-border/50 rounded-3xl shadow-2xl shadow-black/10 overflow-hidden flex text-foreground">
                             {/* Left: Categories */}
                             <div className="w-[36%] bg-muted/40 border-r border-border/50 p-3 flex flex-col justify-between">
                               <div className="space-y-1">
@@ -445,7 +490,7 @@ export function Header() {
                             </div>
                           </div>
                         ) : (
-                        <div className="bg-background/95 backdrop-blur-xl border border-border/50 rounded-2xl shadow-2xl overflow-hidden flex text-foreground">
+                        <div className="bg-background/95 backdrop-blur-xl border border-border/50 rounded-3xl shadow-2xl shadow-black/10 overflow-hidden flex text-foreground">
                           <div
                             className={`bg-muted relative p-6 flex flex-col justify-end overflow-hidden group/mega ${
                               item.submenu.length > 6 ? "w-1/4" : "w-1/3"
@@ -532,7 +577,7 @@ export function Header() {
                     : "border-border/50 bg-background/50 text-foreground hover:border-primary hover:text-primary"
                 }`}
               >
-                <Globe className={`h-3.5 w-3.5 ${scrolled ? "text-secondary" : "text-primary"}`} />
+                <FlagIcon code={currentLang.code} />
                 <span className="uppercase tracking-wider">{currentLang.code}</span>
                 <ChevronDown
                   className={`h-3.5 w-3.5 transition-transform duration-200 ${langOpen ? "rotate-180" : ""}`}
@@ -542,11 +587,11 @@ export function Header() {
               <AnimatePresence>
                 {langOpen && (
                   <motion.div
-                    initial={{ opacity: 0, y: 6, scale: 0.97 }}
+                    initial={{ opacity: 0, y: 8, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 6, scale: 0.97 }}
-                    transition={{ duration: 0.15 }}
-                    className="absolute right-0 top-full mt-3 z-50 w-44"
+                    exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute right-0 top-full mt-2.5 z-50 w-44 origin-top"
                   >
                     <div className="rounded-2xl border border-border/50 bg-background/95 backdrop-blur-xl shadow-xl p-1.5 text-foreground">
                       {languages.map((lang) => (
@@ -562,6 +607,7 @@ export function Header() {
                               : "text-foreground hover:bg-muted"
                           }`}
                         >
+                          <FlagIcon code={lang.code} className="h-3.5 w-5 shrink-0" />
                           <span className="flex-1 text-left">{lang.label}</span>
                           {locale === lang.code && <span className="text-primary-foreground">✓</span>}
                         </button>
@@ -614,52 +660,41 @@ export function Header() {
               className="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-7.5rem)] overflow-y-auto border-b border-border/50 bg-background/95 pb-8 pt-3 shadow-2xl backdrop-blur-xl lg:hidden"
             >
               <div className="space-y-1 px-4">
+                {/* Utility links */}
+                <div className="mb-1 flex items-center justify-center gap-4 px-1 py-2">
+                  <Link
+                    href="/nosotros"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-primary"
+                  >
+                    <Users className="h-4 w-4" />
+                    {tr.nav.about}
+                  </Link>
+                  <span className="h-4 w-px bg-border" />
+                  <Link
+                    href="/contacto"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-primary"
+                  >
+                    <Mail className="h-4 w-4" />
+                    {tr.nav.contact}
+                  </Link>
+                </div>
+
                 {/* Mobile Search */}
                 <div className="pb-3">
                   <HeaderSearch fullWidth onNavigate={() => setMobileMenuOpen(false)} />
-                </div>
-
-                {/* Utility links */}
-                <div className="mb-2 flex items-center justify-between rounded-xl bg-muted/40 px-3 py-2.5">
-                  <div className="flex items-center gap-4">
-                    <Link
-                      href="/nosotros"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-primary"
-                    >
-                      <Users className="h-4 w-4" />
-                      {tr.nav.about}
-                    </Link>
-                    <Link
-                      href="/contacto"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-primary"
-                    >
-                      <Mail className="h-4 w-4" />
-                      {tr.nav.contact}
-                    </Link>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    {headerSocials.map(({ name, url, icon: Icon }) => (
-                      <a
-                        key={name}
-                        href={url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={name}
-                        className="text-muted-foreground transition-colors hover:text-primary"
-                      >
-                        <Icon className="h-4 w-4" />
-                      </a>
-                    ))}
-                  </div>
                 </div>
 
                 {/* Home */}
                 <Link
                   href="/"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-2.5 rounded-xl px-4 py-3 text-[15px] font-medium text-foreground transition-colors hover:bg-primary/5 hover:text-primary"
+                  className={`flex items-center gap-2.5 rounded-xl px-4 py-3 text-[15px] font-medium transition-colors ${
+                    pathname === "/"
+                      ? "bg-primary/10 text-primary"
+                      : "text-foreground hover:bg-primary/5 hover:text-primary"
+                  }`}
                 >
                   <Home className="h-4 w-4 text-primary" />
                   {tr.nav.home}
@@ -674,7 +709,11 @@ export function Header() {
                         <Link
                           href={item.href}
                           onClick={() => setMobileMenuOpen(false)}
-                          className="flex flex-1 items-center gap-2.5 rounded-xl px-4 py-3 text-[15px] font-medium text-foreground transition-colors hover:bg-primary/5 hover:text-primary"
+                          className={`flex flex-1 items-center gap-2.5 rounded-xl px-4 py-3 text-[15px] font-medium transition-colors ${
+                            isActive(item.href)
+                              ? "bg-primary/10 text-primary"
+                              : "text-foreground hover:bg-primary/5 hover:text-primary"
+                          }`}
                         >
                           <NavIcon className="h-4 w-4 shrink-0 text-primary" />
                           {item.name}
@@ -705,7 +744,7 @@ export function Header() {
                             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                             className="overflow-hidden"
                           >
-                            <div className="mx-3 mb-2 space-y-1 rounded-xl bg-muted/30 p-2">
+                            <div className="mx-3 mb-2 space-y-1 rounded-2xl bg-muted/30 p-2.5">
                               {item.isToursMega ? (
                                 <>
                                   {tourCategories.map((cat) => {
@@ -784,34 +823,47 @@ export function Header() {
                           setLocale(lang.code)
                           setMobileMenuOpen(false)
                         }}
-                        className={`rounded-xl py-2.5 text-sm font-medium transition-all duration-200 ${
+                        className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-sm font-medium transition-all duration-200 ${
                           locale === lang.code
                             ? "bg-primary text-primary-foreground shadow-md"
                             : "bg-muted/50 text-foreground hover:bg-muted"
                         }`}
                       >
+                        <FlagIcon code={lang.code} className="h-3.5 w-5 shrink-0" />
                         {lang.code.toUpperCase()}
                       </button>
                     ))}
                   </div>
                 </div>
 
-                {/* CTA Buttons */}
-                <div className="mt-4 grid grid-cols-2 gap-2 px-2 pb-2">
-                  <Link href="/contacto" onClick={() => setMobileMenuOpen(false)}>
-                    <Button className="w-full rounded-xl bg-primary py-2.5 text-sm font-medium text-primary-foreground shadow-md">
-                      {tr.cta.contactUs}
-                    </Button>
-                  </Link>
-                  <a
-                    href="https://wa.me/51983076161"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
-                  >
-                    <FaWhatsapp className="h-4 w-4 text-[#25D366]" />
-                    WhatsApp
-                  </a>
+                {/* Social & WhatsApp — bottom of menu */}
+                <div className="mt-4 border-t border-border/50 px-2 pb-2 pt-5">
+                  <p className="mb-3 text-center text-xs font-medium uppercase tracking-widest text-muted-foreground">
+                    {locale === "en" ? "Connect with us" : locale === "pt" ? "Conecte-se conosco" : "Conéctate con nosotros"}
+                  </p>
+                  <div className="flex items-center justify-center gap-3">
+                    <a
+                      href={whatsappUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="WhatsApp"
+                      className="flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-md transition-all duration-200 hover:scale-105 hover:bg-[#20b858]"
+                    >
+                      <FaWhatsapp className="h-5 w-5" />
+                    </a>
+                    {headerSocials.map(({ name, url, icon: Icon }) => (
+                      <a
+                        key={name}
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={name}
+                        className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-muted-foreground shadow-sm transition-all duration-200 hover:scale-105 hover:border-primary hover:text-primary"
+                      >
+                        <Icon className="h-5 w-5" />
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </div>
             </motion.div>

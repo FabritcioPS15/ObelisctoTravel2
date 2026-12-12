@@ -6,6 +6,7 @@ import { FaWhatsapp } from "react-icons/fa"
 import Link from "next/link"
 import { useState } from "react"
 import type { Hotel } from "@/lib/data/hotels"
+import { whatsappUrl } from "@/lib/seo/site"
 
 const typeLabel: Record<string, Record<Locale, string>> = {
   hotel:   { es: "Hotel",    en: "Hotel",   pt: "Hotel" },
@@ -137,7 +138,7 @@ export function HotelDetailClient({ hotel }: { hotel: Hotel }) {
               </div>
 
               <a
-                href={`https://wa.me/51999999999?text=${encodeURIComponent(hotel.whatsappMsg)}`}
+                href={whatsappUrl(hotel.whatsappMsg)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#20b858] transition-colors"

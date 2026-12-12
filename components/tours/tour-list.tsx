@@ -93,10 +93,11 @@ const isTourCategory = (value: string | null): value is TourCategory =>
 export function TourList() {
   const { locale } = useLang()
   const label = ui[locale]
-  const [searchQuery, setSearchQuery] = useState("")
 
   const searchParams = useSearchParams()
   const categoryParam = searchParams.get("cat")
+  const queryParam = searchParams.get("q")
+  const [searchQuery, setSearchQuery] = useState(queryParam ?? "")
   const [selectedCategory, setSelectedCategory] = useState<TourCategory | "all">(() =>
     isTourCategory(categoryParam) ? categoryParam : "all"
   )
@@ -104,6 +105,10 @@ export function TourList() {
   useEffect(() => {
     setSelectedCategory(isTourCategory(categoryParam) ? categoryParam : "all")
   }, [categoryParam])
+
+  useEffect(() => {
+    setSearchQuery(queryParam ?? "")
+  }, [queryParam])
 
   const categoryLabels = Object.fromEntries(
     tourCategories.map((category) => [category.id, category.labels[locale]])

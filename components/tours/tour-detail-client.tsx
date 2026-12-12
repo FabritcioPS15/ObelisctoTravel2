@@ -7,7 +7,7 @@ import Link from "next/link"
 import { useState, useEffect } from "react"
 import { format } from "date-fns"
 import { es, enUS, ptBR } from "date-fns/locale"
-import { tourCategories, type Tour } from "@/lib/data/tours"
+import { tourCategories, tours, type Tour } from "@/lib/data/tours"
 import { ScrollAnimation } from "@/components/ui/scroll-animation"
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
@@ -51,6 +51,10 @@ export function TourDetailClient({ tour }: { tour: Tour }) {
       setCurrent(api.selectedScrollSnap())
     })
   }, [api])
+
+  const relatedTours = tours
+    .filter((t) => t.category === tour.category && t.slug !== tour.slug)
+    .slice(0, 3)
 
   const dateLocales = { es, en: enUS, pt: ptBR }
 
@@ -240,6 +244,51 @@ export function TourDetailClient({ tour }: { tour: Tour }) {
             </div>
           </ScrollAnimation>
         </div>
+
+        {/* Related tours */}
+        {relatedTours.length > 0 && (
+          <div className="mt-20">
+            <h2 className="mb-8 text-2xl font-bold text-foreground md:text-3xl">
+              {locale === "es" ? "Tours relacionados" : locale === "en" ? "Related tours" : "Tours relacionados"}
+            </h2>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {relatedTours.map((related) => {
+                const rTr = related.translations[locale]
+                return (
+                  <Link
+                    key={related.slug}
+                    href={`/tours/${related.slug}`}
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                  >
+                    <div className="relative h-44 overflow-hidden">
+                      <div
+                        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                        style={{ backgroundImage: `url(${related.image})` }}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                      <span className="absolute bottom-3 left-3 rounded-lg bg-white/95 px-3 py-1 text-sm font-bold text-primary shadow-md">
+                        S/ {related.price.toFixed(2)}
+                      </span>
+                    </div>
+                    <div className="flex flex-1 flex-col p-5">
+                      <h3 className="text-base font-bold leading-snug text-foreground transition-colors group-hover:text-primary">
+                        {rTr.name}
+                      </h3>
+                      <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
+                        <Clock className="h-3.5 w-3.5" />
+                        {rTr.duration}
+                      </p>
+                      <span className="mt-auto flex items-center gap-1 pt-4 text-sm font-semibold text-primary">
+                        {locale === "es" ? "Ver tour" : locale === "en" ? "View tour" : "Ver tour"}
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </span>
+                    </div>
+                  </Link>
+                )
+              })}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   )

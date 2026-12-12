@@ -155,7 +155,7 @@ export function HeaderSearch({
       {/* Results Dropdown */}
       {open && query.trim().length > 0 && (
         <div
-          className={`absolute top-full mt-2.5 z-50 rounded-2xl border border-border/60 bg-background/95 backdrop-blur-xl shadow-2xl overflow-hidden text-foreground ${
+          className={`absolute top-full mt-2.5 z-50 rounded-3xl border border-border/60 bg-background/95 backdrop-blur-xl shadow-2xl shadow-black/10 overflow-hidden text-foreground ${
             fullWidth ? "left-0 right-0" : "right-0 w-[min(92vw,540px)]"
           }`}
         >

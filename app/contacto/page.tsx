@@ -11,8 +11,8 @@ export const metadata = {
 }
 
 const contactInfo = [
-  { icon: Phone, title: "Teléfono / WhatsApp", value: "+51 987 654 321" },
-  { icon: Mail, title: "Email", value: "info@obeliscotravel.pe" },
+  { icon: Phone, title: "Teléfono / WhatsApp", value: siteConfig.phone },
+  { icon: Mail, title: "Email", value: siteConfig.email },
   { icon: MapPin, title: "Ubicación", value: "Ayacucho, Perú" },
   { icon: Clock, title: "Horario", value: "Lun - Dom: 8am - 8pm" },
 ]

@@ -5,6 +5,7 @@ import { ArrowRight, BadgeCheck, ShieldCheck, Wallet } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { TourList } from "@/components/tours/tour-list"
 import { PageBanner } from "@/components/ui/page-banner"
+import { ScrollAnimation } from "@/components/ui/scroll-animation"
 import { JsonLd } from "@/components/seo/json-ld"
 import { toursPageSchema } from "@/lib/seo/schema"
 import { siteConfig } from "@/lib/seo/site"
@@ -134,6 +135,7 @@ export default function ToursPage() {
       />
 
       {/* Intro: búsquedas principales */}
+      <ScrollAnimation>
       <section className="border-b border-border/50 bg-background py-16 lg:py-20">
         <div className="mx-auto max-w-[1400px] px-4 lg:px-8">
           <div className="mx-auto max-w-4xl text-center">
@@ -169,8 +171,10 @@ export default function ToursPage() {
           </p>
         </div>
       </section>
+      </ScrollAnimation>
 
       {/* Tours grid */}
+      <ScrollAnimation delay={0.05}>
       <section className="py-20 lg:py-28 bg-muted/20">
         <div className="mx-auto max-w-[1400px] px-4 lg:px-8">
           <div className="text-center mb-16">
@@ -188,8 +192,10 @@ export default function ToursPage() {
           </Suspense>
         </div>
       </section>
+      </ScrollAnimation>
 
       {/* Precios y confianza */}
+      <ScrollAnimation delay={0.05}>
       <section className="py-20 bg-background">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
@@ -214,8 +220,10 @@ export default function ToursPage() {
           </div>
         </div>
       </section>
+      </ScrollAnimation>
 
       {/* FAQ visible y marcada con JSON-LD */}
+      <ScrollAnimation delay={0.05}>
       <section className="py-20 bg-muted/20">
         <div className="mx-auto max-w-4xl px-4 lg:px-8">
           <div className="text-center">
@@ -238,8 +246,10 @@ export default function ToursPage() {
           </div>
         </div>
       </section>
+      </ScrollAnimation>
 
       {/* CTA Section */}
+      <ScrollAnimation delay={0.05}>
       <section className="py-20 bg-muted/40">
         <div className="mx-auto max-w-7xl px-4 lg:px-8 text-center">
           <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl mb-4">
@@ -253,6 +263,7 @@ export default function ToursPage() {
           </Button>
         </div>
       </section>
+      </ScrollAnimation>
     </>
   )
 }

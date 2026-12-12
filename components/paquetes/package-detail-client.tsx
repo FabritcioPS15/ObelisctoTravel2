@@ -20,6 +20,7 @@ import {
 import { DatePickerWithRange } from "@/components/ui/date-range-picker"
 import { DateInfoIcon } from "@/components/ui/date-info-icon"
 import { DateRange } from "react-day-picker"
+import { whatsappUrl } from "@/lib/seo/site"
 
 const locales = { es, en: enUS, pt: ptBR }
 
@@ -144,7 +145,7 @@ export function PackageDetailClient({ pkg }: { pkg: Package }) {
       message = `Olá, gostaria de reservar o *${tr.name}*.\n\n🏨 Hotel: ${currentRate.hotel} (S/ ${currentRate.price.toFixed(2)} p/p)\n👤 Nome: ${name}\n📅 Data: ${formattedDate}\n👥 Pessoas: ${pax}\n\nPor favor, me dê mais informações.`
     }
 
-    window.open(`https://wa.me/51983076161?text=${encodeURIComponent(message)}`, "_blank")
+    window.open(whatsappUrl(message), "_blank")
   }
 
   return (

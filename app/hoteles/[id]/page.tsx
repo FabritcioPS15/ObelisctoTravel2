@@ -1,5 +1,6 @@
 import { hotels } from "@/lib/data/hotels"
 import { HotelDetailClient } from "@/components/hoteles/hotel-detail-client"
+import { ScrollAnimation } from "@/components/ui/scroll-animation"
 import { notFound } from "next/navigation"
 
 export function generateStaticParams() {
@@ -21,5 +22,9 @@ export default async function HotelPage({ params }: { params: Promise<{ id: stri
   const resolvedParams = await params
   const hotel = hotels.find((h) => h.id === resolvedParams.id)
   if (!hotel) notFound()
-  return <HotelDetailClient hotel={hotel} />
+  return (
+    <ScrollAnimation>
+      <HotelDetailClient hotel={hotel} />
+    </ScrollAnimation>
+  )
 }

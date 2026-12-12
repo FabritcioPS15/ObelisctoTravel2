@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { PageBanner } from "@/components/ui/page-banner"
+import { ScrollAnimation } from "@/components/ui/scroll-animation"
 import { FlightSearchForm } from "@/components/vuelos/flight-search-form"
 import { FlightResults } from "@/components/vuelos/flight-results"
 import { FlightInfo } from "@/components/vuelos/flight-info"
@@ -42,6 +43,7 @@ export default function VuelosPage() {
         className="h-[35vh] min-h-[280px]"
       />
 
+      <ScrollAnimation>
       <section className="py-12 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <FlightSearchForm onSearch={handleSearch} />
@@ -51,8 +53,11 @@ export default function VuelosPage() {
           )}
         </div>
       </section>
+      </ScrollAnimation>
 
-      <FlightInfo />
+      <ScrollAnimation delay={0.05}>
+        <FlightInfo />
+      </ScrollAnimation>
     </>
   )
 }

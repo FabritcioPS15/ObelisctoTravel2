@@ -4,8 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ScrollAnimation } from "@/components/ui/scroll-animation";
 import { useLang } from "@/lib/store/lang";
 import { t } from "@/lib/i18n/translations";
+import { whatsappUrl } from "@/lib/seo/site";
 
 const vehicles = [
   {
@@ -73,6 +75,7 @@ export default function TransporteClient() {
         </div>
       </section>
 
+      <ScrollAnimation>
       <section className="py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <div className="grid gap-16 lg:grid-cols-2 items-start">
@@ -93,7 +96,7 @@ export default function TransporteClient() {
               </ul>
               <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90" asChild>
                 <a
-                  href="https://wa.me/51999999999?text=Hola, necesito información sobre transporte turístico"
+                  href={whatsappUrl("Hola, necesito información sobre transporte turístico")}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -115,7 +118,9 @@ export default function TransporteClient() {
           </div>
         </div>
       </section>
+      </ScrollAnimation>
 
+      <ScrollAnimation delay={0.05}>
       <section className="py-20 bg-muted/40">
         <div className="mx-auto max-w-7xl px-4 lg:px-8 text-center">
           <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl mb-4">
@@ -134,6 +139,7 @@ export default function TransporteClient() {
           </div>
         </div>
       </section>
+      </ScrollAnimation>
     </>
   );
 }

@@ -11,7 +11,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { MapPin, Mail } from "lucide-react"
+import { MapPin, Mail, CheckCircle2 } from "lucide-react"
+import { siteConfig, whatsappUrl } from "@/lib/seo/site"
 
 const destinations = [
   "Ayacucho",
@@ -24,14 +25,35 @@ const destinations = [
 
 export function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [sent, setSent] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setIsSubmitting(true)
-    // Simulate submission
-    await new Promise((resolve) => setTimeout(resolve, 1000))
+
+    const form = e.currentTarget
+    const data = new FormData(form)
+    const name = String(data.get("name") || "")
+    const email = String(data.get("email") || "")
+    const destination = String(data.get("destination") || "")
+    const travelers = String(data.get("travelers") || "")
+    const message = String(data.get("message") || "")
+
+    const lines = [
+      "Hola, quiero recibir una propuesta de viaje personalizada.",
+      "",
+      `Nombre: ${name}`,
+      `Email: ${email}`,
+      destination ? `Destino: ${destination}` : "",
+      travelers ? `Viajeros: ${travelers}` : "",
+      message ? `\nMensaje: ${message}` : "",
+    ].filter(Boolean)
+
+    await new Promise((resolve) => setTimeout(resolve, 600))
+    window.open(whatsappUrl(lines.join("\n")), "_blank")
     setIsSubmitting(false)
-    alert("¡Gracias! Nos pondremos en contacto contigo pronto.")
+    setSent(true)
+    form.reset()
   }
 
   return (
@@ -64,7 +86,7 @@ export function ContactForm() {
                   <p className="text-sm font-medium text-background/60">
                     CONTACTO DIRECTO
                   </p>
-                  <p className="text-background">concierge@obeliscotravel.com</p>
+                  <p className="text-background">{siteConfig.email}</p>
                 </div>
               </div>
             </div>
@@ -162,16 +184,23 @@ export function ContactForm() {
                 />
               </div>
 
-              <Button
-                type="submit"
-                size="lg"
-                className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
-                disabled={isSubmitting}
-              >
-                {isSubmitting
-                  ? "ENVIANDO..."
-                  : "QUIERO MI EXPERIENCIA PERSONALIZADA"}
-              </Button>
+              {sent ? (
+                <div className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366]/20 border border-[#25D366]/40 px-6 py-4 text-base font-semibold text-background">
+                  <CheckCircle2 className="h-5 w-5 text-[#25D366]" />
+                  ¡Listo! Te abrimos WhatsApp con tu solicitud.
+                </div>
+              ) : (
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting
+                    ? "ENVIANDO..."
+                    : "QUIERO MI EXPERIENCIA PERSONALIZADA"}
+                </Button>
+              )}
             </form>
           </div>
         </div>

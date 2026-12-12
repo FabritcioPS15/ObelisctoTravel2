@@ -12,12 +12,18 @@ export type TourCategory =
 export interface TourCategoryInfo {
   id: TourCategory
   labels: Record<Locale, string>
+  tagline: Record<Locale, string>
 }
 
 export const tourCategories: TourCategoryInfo[] = [
   {
     id: "cascadas",
     labels: { es: "Cascadas", en: "Waterfalls", pt: "Cachoeiras" },
+    tagline: {
+      es: "Cascadas y quebradas de gran caudal",
+      en: "Waterfalls and gorges of great flow",
+      pt: "Cachoeiras e desfiladeiros de grande vazão",
+    },
   },
   {
     id: "abismo-volcan-nevado",
@@ -25,6 +31,11 @@ export const tourCategories: TourCategoryInfo[] = [
       es: "Abismo, Volcán y Nevado",
       en: "Abyss, Volcano & Snow-capped",
       pt: "Abismo, Vulcão e Nevado",
+    },
+    tagline: {
+      es: "Abismos, volcanes y nevados de altura",
+      en: "Canyons, volcanoes and high peaks",
+      pt: "Abismos, vulcões e picos nevados",
     },
   },
   {
@@ -34,10 +45,20 @@ export const tourCategories: TourCategoryInfo[] = [
       en: "Adventure & Nature",
       pt: "Aventura e Natureza",
     },
+    tagline: {
+      es: "Trekking, rapel y naturaleza salvaje",
+      en: "Trekking, rappelling and wild nature",
+      pt: "Trekking, rapel e natureza selvagem",
+    },
   },
   {
     id: "aguas-termales",
     labels: { es: "Aguas Termales", en: "Hot Springs", pt: "Águas Termais" },
+    tagline: {
+      es: "Relax en aguas termales naturales",
+      en: "Relax in natural hot springs",
+      pt: "Relaxe em águas termais naturais",
+    },
   },
   {
     id: "historia-cultura",
@@ -46,14 +67,29 @@ export const tourCategories: TourCategoryInfo[] = [
       en: "History & Culture",
       pt: "História e Cultura",
     },
+    tagline: {
+      es: "Ruinas Wari, museos y cultura andina",
+      en: "Wari ruins, museums and Andean culture",
+      pt: "Ruínas Wari, museus e cultura andina",
+    },
   },
   {
     id: "city-tours",
     labels: { es: "City Tours", en: "City Tours", pt: "City Tours" },
+    tagline: {
+      es: "Recorre el centro histórico de Ayacucho",
+      en: "Explore Ayacucho's historic center",
+      pt: "Explore o centro histórico de Ayacucho",
+    },
   },
   {
     id: "tour-2-dias",
     labels: { es: "Tour de 2 Días", en: "2-Day Tour", pt: "Tour de 2 Dias" },
+    tagline: {
+      es: "Itinerarios de dos días para conocer más",
+      en: "Two-day itineraries to see more",
+      pt: "Roteiros de dois dias para conhecer mais",
+    },
   },
 ]
 
