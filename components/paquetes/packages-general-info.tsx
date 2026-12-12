@@ -1,6 +1,7 @@
 "use client"
 
-import { Building2, Clock, CheckCircle, Info, Phone } from "lucide-react"
+import { Building2, Clock, CheckCircle, Info, Phone, ChevronDown } from "lucide-react"
+import { useState } from "react"
 import { useLang, type Locale } from "@/lib/store/lang"
 import { packageHotels, packageTerms } from "@/lib/data/packages"
 import { siteConfig, whatsappUrl } from "@/lib/seo/site"
@@ -45,6 +46,7 @@ const ui: Record<
 export function PackagesGeneralInfo() {
   const { locale } = useLang()
   const label = ui[locale]
+  const [openTerm, setOpenTerm] = useState<string | null>(null)
 
   return (
     <div className="space-y-16">
@@ -98,19 +100,52 @@ export function PackagesGeneralInfo() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mx-auto max-w-4xl space-y-3">
           {packageTerms.map((term) => {
             const tr = term.translations[locale]
+            const isOpen = openTerm === term.key
             return (
               <div
                 key={term.key}
-                className="rounded-2xl border border-border bg-card p-6 shadow-sm"
+                className={`rounded-2xl border bg-card transition-colors duration-300 ${
+                  isOpen ? "border-primary/40 shadow-md" : "border-border shadow-sm"
+                }`}
               >
-                <div className="flex items-center gap-2.5 mb-3">
-                  <Info className="h-5 w-5 text-primary shrink-0" />
-                  <h3 className="text-lg font-bold text-foreground">{tr.title}</h3>
+                <button
+                  type="button"
+                  onClick={() => setOpenTerm(isOpen ? null : term.key)}
+                  aria-expanded={isOpen}
+                  className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left"
+                >
+                  <span className="flex items-center gap-3">
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors duration-300 ${
+                        isOpen ? "bg-primary text-primary-foreground" : "bg-primary/10 text-primary"
+                      }`}
+                    >
+                      <Info className="h-5 w-5" />
+                    </span>
+                    <span className="text-base font-bold text-foreground md:text-lg">
+                      {tr.title}
+                    </span>
+                  </span>
+                  <ChevronDown
+                    className={`h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-300 ${
+                      isOpen ? "rotate-180 text-primary" : ""
+                    }`}
+                  />
+                </button>
+                <div
+                  className={`grid transition-all duration-300 ease-out ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="px-6 pb-5 pl-[4.5rem] text-sm leading-relaxed text-muted-foreground md:pl-[5.25rem]">
+                      {tr.content}
+                    </p>
+                  </div>
                 </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">{tr.content}</p>
               </div>
             )
           })}

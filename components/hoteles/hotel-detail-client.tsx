@@ -6,6 +6,7 @@ import { FaWhatsapp } from "react-icons/fa"
 import Link from "next/link"
 import { useState } from "react"
 import type { Hotel } from "@/lib/data/hotels"
+import { Lightbox } from "@/components/ui/lightbox"
 import { whatsappUrl } from "@/lib/seo/site"
 
 const typeLabel: Record<string, Record<Locale, string>> = {
@@ -29,11 +30,12 @@ export function HotelDetailClient({ hotel }: { hotel: Hotel }) {
   const tr = hotel.translations[locale]
   const label = ui[locale]
   const [activeImg, setActiveImg] = useState(0)
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
   return (
     <div className="min-h-screen">
       {/* Hero Image */}
-      <div className="relative h-[50vh] min-h-[350px] overflow-hidden">
+      <div className="relative h-[42vh] min-h-[300px] overflow-hidden sm:h-[50vh] sm:min-h-[350px]">
         <div
           className="absolute inset-0 bg-cover bg-center transition-all duration-700"
           style={{ backgroundImage: `url(${hotel.images[activeImg]})` }}
@@ -48,13 +50,13 @@ export function HotelDetailClient({ hotel }: { hotel: Hotel }) {
             />
           ))}
         </div>
-        <div className="absolute top-6 left-6">
+        <div className="absolute top-28 left-4 sm:left-6">
           <Link href="/hoteles" className="flex items-center gap-2 rounded-full bg-black/50 px-4 py-2 text-sm text-white hover:bg-black/70 transition-colors backdrop-blur-sm">
             <ArrowLeft className="h-4 w-4" />
             {label.back}
           </Link>
         </div>
-        <div className="absolute top-6 right-6">
+        <div className="absolute top-28 right-4 sm:right-6">
           <span className="rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground">
             {typeLabel[hotel.type]?.[locale]}
           </span>
@@ -62,8 +64,8 @@ export function HotelDetailClient({ hotel }: { hotel: Hotel }) {
       </div>
 
       {/* Content */}
-      <div className="mx-auto max-w-7xl px-4 py-12 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-3">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-3">
           {/* Main */}
           <div className="lg:col-span-2 space-y-10">
             {/* Title */}
@@ -92,12 +94,15 @@ export function HotelDetailClient({ hotel }: { hotel: Hotel }) {
             {/* Gallery thumbnails */}
             <div>
               <h2 className="text-lg font-semibold text-foreground mb-4">{label.gallery}</h2>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {hotel.images.map((img, i) => (
                   <button
                     key={i}
-                    onClick={() => setActiveImg(i)}
-                    className={`relative h-28 overflow-hidden rounded-xl border-2 transition-all ${i === activeImg ? "border-primary" : "border-transparent"}`}
+                    onClick={() => {
+                      setActiveImg(i)
+                      setLightboxIndex(i)
+                    }}
+                    className={`relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-xl border-2 transition-all ${i === activeImg ? "border-primary" : "border-transparent"}`}
                   >
                     <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${img})` }} />
                   </button>
@@ -131,7 +136,7 @@ export function HotelDetailClient({ hotel }: { hotel: Hotel }) {
 
           {/* Booking sidebar */}
           <div className="lg:col-span-1">
-            <div className="sticky top-24 rounded-2xl border border-border bg-card p-6 shadow-lg">
+            <div className="rounded-2xl border border-border bg-card p-6 shadow-lg lg:sticky lg:top-24">
               <div className="mb-6">
                 <p className="text-xs text-muted-foreground uppercase tracking-wider">{label.from}</p>
                 <p className="text-3xl font-bold text-foreground">${hotel.price}<span className="text-base font-normal text-muted-foreground">{label.night}</span></p>
@@ -163,6 +168,17 @@ export function HotelDetailClient({ hotel }: { hotel: Hotel }) {
           </div>
         </div>
       </div>
+
+      {/* Lightbox */}
+      {lightboxIndex !== null && (
+        <Lightbox
+          key={lightboxIndex}
+          images={hotel.images}
+          initialIndex={lightboxIndex}
+          onClose={() => setLightboxIndex(null)}
+          alt={tr.name}
+        />
+      )}
     </div>
   )
 }

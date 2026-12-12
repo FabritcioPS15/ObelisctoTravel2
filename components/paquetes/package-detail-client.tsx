@@ -1,7 +1,7 @@
 "use client"
 
 import { useLang, type Locale } from "@/lib/store/lang"
-import { Clock, CheckCircle, XCircle, ArrowLeft, Users, Building2, MapPin } from "lucide-react"
+import { Clock, CheckCircle, XCircle, ArrowLeft, Users, Building2, MapPin, Info, AlertTriangle } from "lucide-react"
 import { FaWhatsapp } from "react-icons/fa"
 import Link from "next/link"
 import { useState, useEffect } from "react"
@@ -20,6 +20,8 @@ import {
 import { DatePickerWithRange } from "@/components/ui/date-range-picker"
 import { DateInfoIcon } from "@/components/ui/date-info-icon"
 import { DateRange } from "react-day-picker"
+import { motion, useReducedMotion } from "framer-motion"
+import { Lightbox } from "@/components/ui/lightbox"
 import { whatsappUrl } from "@/lib/seo/site"
 
 const locales = { es, en: enUS, pt: ptBR }
@@ -111,6 +113,8 @@ export function PackageDetailClient({ pkg }: { pkg: Package }) {
   const [api, setApi] = useState<CarouselApi>()
   const [current, setCurrent] = useState(0)
   const [count, setCount] = useState(0)
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+  const reduceMotion = useReducedMotion()
 
   const currentRate =
     pkg.hotelRates.find((r) => r.hotel === selectedHotel) ?? pkg.hotelRates[0]
@@ -151,7 +155,7 @@ export function PackageDetailClient({ pkg }: { pkg: Package }) {
   return (
     <div className="min-h-screen pb-20">
       {/* Hero Image */}
-      <div className="relative h-[55vh] min-h-[400px] overflow-hidden">
+      <div className="relative h-[42vh] min-h-[300px] overflow-hidden sm:h-[55vh] sm:min-h-[400px]">
         <div
           className="absolute inset-0 bg-cover bg-center transition-all duration-700"
           style={{ backgroundImage: `url(${pkg.image})` }}
@@ -169,20 +173,20 @@ export function PackageDetailClient({ pkg }: { pkg: Package }) {
       </div>
 
       {/* Content */}
-      <div className="mx-auto max-w-7xl px-4 py-16 lg:px-8 -mt-20 relative z-20 space-y-20">
-        <div className="grid gap-12 lg:grid-cols-3">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 -mt-16 sm:-mt-20 relative z-20 space-y-12 lg:space-y-20">
+        <div className="grid gap-10 lg:grid-cols-3">
           {/* Main Content */}
-          <div className="lg:col-span-2 space-y-12 rounded-3xl bg-background p-8 md:p-12 shadow-2xl border border-border/50">
+          <div className="lg:col-span-2 space-y-10 rounded-3xl bg-background p-5 shadow-2xl border border-border/50 sm:p-8 md:p-12">
             {/* Title */}
             <div>
               <span className="inline-block rounded-full bg-primary/10 px-3 py-1.5 text-sm font-semibold text-primary mb-4">
                 {tr.badge}
               </span>
-              <h1 className="text-4xl font-extrabold tracking-tight text-foreground md:text-5xl mb-6 leading-tight">
+              <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl md:text-5xl mb-6 leading-tight">
                 {tr.name}
               </h1>
 
-              <div className="flex flex-wrap items-center gap-6 text-sm font-medium text-muted-foreground border-b border-border pb-6">
+              <div className="flex flex-wrap items-center gap-4 text-sm font-medium text-muted-foreground border-b border-border pb-6 sm:gap-6">
                 <div className="flex items-center gap-2">
                   <Clock className="h-5 w-5 text-primary" />
                   <span className="flex flex-col">
@@ -220,33 +224,80 @@ export function PackageDetailClient({ pkg }: { pkg: Package }) {
                 <MapPin className="h-6 w-6 text-primary" />
                 {label.itinerary}
               </h2>
-              <div className="space-y-4">
-                {tr.itinerary.map((dayItem) => (
-                  <div
-                    key={dayItem.day}
-                    className="rounded-2xl border border-border/60 bg-muted/20 p-5 md:p-6"
-                  >
-                    <div className="flex flex-wrap items-center gap-2.5 mb-3">
-                      <span className="rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">
-                        {dayItem.day}
-                      </span>
-                      <h3 className="text-lg font-bold text-foreground">{dayItem.title}</h3>
-                    </div>
-                    <ul className="space-y-2 text-sm text-foreground/85">
-                      {dayItem.activities.map((act, idx) => (
-                        <li key={idx} className="flex items-start gap-2.5">
-                          <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
-                          <span>{act}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    {dayItem.note && (
-                      <p className="mt-3 pt-3 border-t border-border/50 text-xs text-muted-foreground">
-                        {dayItem.note}
-                      </p>
-                    )}
-                  </div>
-                ))}
+              {/* Nota general del itinerario */}
+              {tr.itineraryNote && (
+                <div className="mb-6 flex items-start gap-3 rounded-2xl border border-primary/20 bg-primary/5 px-5 py-4">
+                  <Info className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                  <p className="text-sm font-medium leading-relaxed text-foreground/80">
+                    {tr.itineraryNote}
+                  </p>
+                </div>
+              )}
+
+              {/* Timeline vertical con entrada escalonada */}
+              <div className="relative">
+                <div
+                  aria-hidden
+                  className="absolute bottom-8 left-6 top-8 w-px bg-gradient-to-b from-primary/50 via-secondary/50 to-transparent sm:left-8"
+                />
+                <div className="space-y-5">
+                  {tr.itinerary.map((dayItem, i) => (
+                    <motion.div
+                      key={dayItem.day}
+                      initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: "-60px" }}
+                      transition={{
+                        duration: 0.55,
+                        delay: reduceMotion ? 0 : i * 0.08,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    >
+                      <div className="relative flex gap-4 sm:gap-5">
+                        {/* Nodo del día */}
+                        <div className="relative z-10 flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-primary/70 text-white shadow-lg shadow-primary/25 ring-4 ring-background transition-transform duration-300 hover:scale-105 sm:h-16 sm:w-16">
+                          <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-secondary sm:text-[9px]">
+                            Día
+                          </span>
+                          <span className="text-lg font-extrabold leading-none sm:text-2xl">
+                            {i + 1}
+                          </span>
+                        </div>
+
+                        {/* Card del día */}
+                        <div className="flex-1 rounded-2xl border border-border/60 bg-card p-5 shadow-sm transition-all duration-300 hover:border-secondary/40 hover:shadow-md md:p-6">
+                          <div className="mb-3 flex flex-wrap items-center gap-2.5">
+                            <span className="rounded-full bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
+                              {dayItem.day}
+                            </span>
+                            <h3 className="text-base font-bold leading-snug text-foreground md:text-lg">
+                              {dayItem.title}
+                            </h3>
+                          </div>
+                          <ul className="space-y-2.5">
+                            {dayItem.activities.map((act, idx) => (
+                              <li
+                                key={idx}
+                                className="group/item flex items-start gap-2.5 text-sm text-foreground/85 transition-colors hover:text-foreground"
+                              >
+                                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-secondary transition-transform duration-300 group-hover/item:scale-150" />
+                                <span>{act}</span>
+                              </li>
+                            ))}
+                          </ul>
+                          {dayItem.note && (
+                            <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-300/60 bg-amber-50 px-3.5 py-3">
+                              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                              <p className="text-xs font-semibold leading-relaxed text-amber-900">
+                                {dayItem.note}
+                              </p>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -287,17 +338,22 @@ export function PackageDetailClient({ pkg }: { pkg: Package }) {
             {pkg.images && pkg.images.length > 0 && (
               <div className="pt-8 border-t border-border/50">
                 <h2 className="text-2xl font-bold text-foreground mb-6">{label.gallery}</h2>
-                <div className="px-12">
+                <div className="px-2 sm:px-6 lg:px-12">
                   <Carousel setApi={setApi} opts={{ align: "start", loop: true }} className="w-full">
                     <CarouselContent className="-ml-4">
                       {pkg.images.map((img, idx) => (
                         <CarouselItem key={idx} className="pl-4 md:basis-1/2 lg:basis-1/3">
-                          <div className="relative aspect-video rounded-2xl overflow-hidden group">
+                          <button
+                            type="button"
+                            onClick={() => setLightboxIndex(idx)}
+                            className="group relative block aspect-video w-full cursor-zoom-in overflow-hidden rounded-2xl"
+                            aria-label={`Ampliar imagen ${idx + 1}`}
+                          >
                             <div
                               className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
                               style={{ backgroundImage: `url(${img})` }}
                             />
-                          </div>
+                          </button>
                         </CarouselItem>
                       ))}
                     </CarouselContent>
@@ -323,7 +379,7 @@ export function PackageDetailClient({ pkg }: { pkg: Package }) {
 
           {/* Booking Sidebar / Form */}
           <div className="lg:col-span-1">
-            <div className="sticky top-32 rounded-3xl border border-border/50 bg-card p-8 shadow-2xl">
+            <div className="rounded-3xl border border-border/50 bg-card p-5 shadow-2xl sm:p-8 lg:sticky lg:top-32">
               <div className="mb-6 border-b border-border pb-6">
                 <p className="text-sm font-semibold text-muted-foreground uppercase tracking-widest mb-2">
                   {label.price}
@@ -415,6 +471,17 @@ export function PackageDetailClient({ pkg }: { pkg: Package }) {
             </div>
           </div>
         </div>
+
+        {/* Lightbox */}
+        {lightboxIndex !== null && pkg.images && (
+          <Lightbox
+            key={lightboxIndex}
+            images={pkg.images}
+            initialIndex={lightboxIndex}
+            onClose={() => setLightboxIndex(null)}
+            alt={tr.name}
+          />
+        )}
 
         {/* Common Hotels & Terms Info */}
         <PackagesGeneralInfo />

@@ -7,6 +7,7 @@ import { Search, Clock, Users, Filter, ArrowRight, X } from "lucide-react"
 import { useLang, type Locale } from "@/lib/store/lang"
 import { tours, tourCategories, type TourCategory } from "@/lib/data/tours"
 import { ScrollAnimation } from "@/components/ui/scroll-animation"
+import { GoldSelect } from "@/components/ui/gold-select"
 
 const ui: Record<
   Locale,
@@ -183,46 +184,31 @@ export function TourList() {
             </div>
           </div>
 
-          <fieldset className="space-y-3">
-            <legend className="flex items-center gap-2 text-sm font-semibold text-foreground">
+          <div className="space-y-3">
+            <label
+              htmlFor="tour-category"
+              className="flex items-center gap-2 text-sm font-semibold text-foreground"
+            >
               <Filter className="h-4 w-4" />
               {label.filterLabel}
-            </legend>
-
-            <button
-              type="button"
-              onClick={() => selectCategory("all")}
-              className={`flex w-full items-center justify-between rounded-xl border px-4 py-3 text-sm font-semibold transition-all ${
-                selectedCategory === "all"
-                  ? "border-primary/20 bg-primary/10 text-primary shadow-sm"
-                  : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
-              }`}
-            >
-              <span>{label.all}</span>
-              <span className="text-xs font-normal opacity-75">({tours.length})</span>
-            </button>
-
-            {tourCategories.map((category) => {
-              const count = tours.filter((tour) => tour.category === category.id).length
-              const isActive = selectedCategory === category.id
-
-              return (
-                <button
-                  key={category.id}
-                  type="button"
-                  onClick={() => selectCategory(category.id)}
-                  className={`flex w-full items-center justify-between rounded-xl border px-4 py-3 text-sm font-semibold transition-all ${
-                    isActive
-                      ? "border-primary/20 bg-primary/10 text-primary shadow-sm"
-                      : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
-                  }`}
-                >
-                  <span>{category.labels[locale]}</span>
-                  <span className="text-xs font-normal opacity-75">({count})</span>
-                </button>
-              )
-            })}
-          </fieldset>
+            </label>
+            <GoldSelect
+              value={selectedCategory}
+              onChange={(value) => selectCategory(value as TourCategory | "all")}
+              options={[
+                { value: "all", label: `${label.all} (${tours.length})` },
+                ...tourCategories.map((category) => {
+                  const count = tours.filter((tour) => tour.category === category.id).length
+                  return {
+                    value: category.id,
+                    label: `${category.labels[locale]} (${count})`,
+                  }
+                }),
+              ]}
+              placeholder={label.filterLabel}
+              ariaLabel={label.filterLabel}
+            />
+          </div>
 
           <div className="space-y-2 rounded-xl border border-border bg-muted/30 p-4">
             <h4 className="text-sm font-semibold text-foreground">{label.tipTitle}</h4>

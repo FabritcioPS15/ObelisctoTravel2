@@ -19,6 +19,7 @@ export interface PackageTranslation {
   description: string
   longDescription: string
   itinerary: ItineraryDay[]
+  itineraryNote?: string
   includes: string[]
   excludes: string[]
 }
@@ -282,7 +283,7 @@ export const packages: Package[] = [
               "City Tour (4:00 p.m. - 7:00 p.m.): Plaza de Armas y fachada de la Catedral, casona y museo, Barrio Artesanal de Santa Ana y Mirador de Acuchimay.",
               "Mirador Intiwarkuna (7:30 p.m. - 9:30 p.m.): Avistamiento nocturno de Ayacucho y recorrido por todo el circuito temático para fotos.",
             ],
-            note: "Incluye recojo del hotel, guía y tickets de entrada. No incluye ticket al puente tibetano ni gastos de comida.",
+            note: "No incluye ticket al puente tibetano ni gastos de comida.",
           },
           {
             day: "Día 2",
@@ -293,7 +294,7 @@ export const packages: Package[] = [
               "Santuario Histórico de la Pampa de Ayacucho.",
               "Opcional: Pantano de Shrek.",
             ],
-            note: "Incluye recojo del hotel, guía, ticket de entrada y asistencia constante. No incluye ticket al pantano ni gastos de comida.",
+            note: "No incluye ticket al pantano ni gastos de comida.",
           },
           {
             day: "Día 3",
@@ -302,7 +303,7 @@ export const packages: Package[] = [
               "Caminata de 45 minutos hacia la Cueva de Pikimachay y recorrido interior.",
               "City tour por Huanta y visita a la Catarata de Ocochaca.",
             ],
-            note: "Incluye recojo del hotel, guía, ticket de entrada y asistencia constante. No incluye gastos de comida.",
+            note: "No incluye gastos de comida.",
           },
           {
             day: "Día 4",
@@ -311,7 +312,7 @@ export const packages: Package[] = [
               "Trekking de 15 minutos y visita a la Plaza de Quispillaccta.",
               "Cascadas de Ruqruqa y pozas turquesas (aptas para bañarse; llevar traje de baño).",
             ],
-            note: "Incluye recojo del hotel, guía, ticket de entrada y asistencia constante. No incluye gastos de comida.",
+            note: "No incluye gastos de comida.",
           },
           {
             day: "Día 5",
@@ -320,9 +321,11 @@ export const packages: Package[] = [
               "Llegada a las Puyas de Raimondi y recorrido por el Complejo Arqueológico de Intihuatana.",
               "Baños del Inca (Fuente de la Eterna Juventud), Laguna de Pumacocha y Ciudadela Inca de Vilcashuamán.",
             ],
-            note: "Incluye recojo del hotel, guía, tickets a Puyas e Intihuatana y asistencia constante. No incluye gastos de comida ni recorrido en bote.",
+            note: "No incluye gastos de comida ni recorrido en bote.",
           },
         ],
+        itineraryNote:
+          "Todos los días incluyen recojo del hotel, guía, tickets de entrada y asistencia constante.",
         includes: [
           "Recojo del terrapuerto o aeropuerto",
           "4 noches de alojamiento y 4 desayunos en el hotel",
@@ -354,7 +357,7 @@ export const packages: Package[] = [
               "City Tour (4:00 p.m. - 7:00 p.m.): Main Square, Cathedral facade, historic mansion & museum, Santa Ana Artisan Quarter, and Acuchimay Viewpoint.",
               "Intiwarkuna Viewpoint (7:30 p.m. - 9:30 p.m.): Nighttime view of Ayacucho and themed photo circuit.",
             ],
-            note: "Includes hotel pickup, guide, and entrance tickets. Tibetan bridge ticket and meals not included.",
+            note: "Tibetan bridge ticket and meals not included.",
           },
           {
             day: "Day 2",
@@ -365,7 +368,7 @@ export const packages: Package[] = [
               "Historic Sanctuary of Pampa de Ayacucho.",
               "Optional: Shrek Wetland.",
             ],
-            note: "Includes hotel pickup, guide, entrance ticket, and constant assistance. Wetland ticket and meals not included.",
+            note: "Wetland ticket and meals not included.",
           },
           {
             day: "Day 3",
@@ -374,7 +377,7 @@ export const packages: Package[] = [
               "45-minute hike to Pikimachay Cave and guided exploration.",
               "Huanta city tour and Ocochaca Waterfall.",
             ],
-            note: "Includes hotel pickup, guide, entrance ticket, and constant assistance. Meals not included.",
+            note: "Meals not included.",
           },
           {
             day: "Day 4",
@@ -383,7 +386,7 @@ export const packages: Package[] = [
               "15-minute trek and visit to Quispillaccta Square.",
               "Ruqruqa Waterfalls and turquoise pools (suitable for swimming; bring swimwear).",
             ],
-            note: "Includes hotel pickup, guide, entrance ticket, and constant assistance. Meals not included.",
+            note: "Meals not included.",
           },
           {
             day: "Day 5",
@@ -392,9 +395,11 @@ export const packages: Package[] = [
               "Puyas de Raimondi and Intihuatana Archaeological Complex.",
               "Inca Baths (Fountain of Eternal Youth), Pumacocha Lagoon, and Vilcashuamán Inca Citadel.",
             ],
-            note: "Includes hotel pickup, guide, Puyas & Intihuatana tickets, and constant assistance. Meals and boat ride not included.",
+            note: "Meals and boat ride not included.",
           },
         ],
+        itineraryNote:
+          "Every day includes hotel pickup, guide, entrance tickets, and constant assistance.",
         includes: [
           "Airport or bus terminal pickup",
           "4 nights hotel accommodation & 4 breakfasts",
@@ -426,7 +431,7 @@ export const packages: Package[] = [
               "City Tour (16:00 - 19:00): Praça de Armas, fachada da Catedral, casarão e museu, Bairro Artesanal de Santa Ana e Mirante de Acuchimay.",
               "Mirante Intiwarkuna (19:30 - 21:30): Vista noturna de Ayacucho e circuito temático para fotos.",
             ],
-            note: "Inclui busca no hotel, guia e ingressos. Não inclui ponte tibetana nem refeições.",
+            note: "Não inclui ponte tibetana nem refeições.",
           },
           {
             day: "Dia 2",
@@ -437,7 +442,7 @@ export const packages: Package[] = [
               "Santuário Histórico da Pampa de Ayacucho.",
               "Opcional: Pântano do Shrek.",
             ],
-            note: "Inclui busca no hotel, guia, ingresso e assistência constante. Não inclui ingresso ao pântano nem refeições.",
+            note: "Não inclui ingresso ao pântano nem refeições.",
           },
           {
             day: "Dia 3",
@@ -446,7 +451,7 @@ export const packages: Package[] = [
               "Caminhada de 45 minutos até a Caverna de Pikimachay e visita guiada.",
               "City tour por Huanta e Catarata de Ocochaca.",
             ],
-            note: "Inclui busca no hotel, guia, ingresso e assistência constante. Não inclui refeições.",
+            note: "Não inclui refeições.",
           },
           {
             day: "Dia 4",
@@ -455,7 +460,7 @@ export const packages: Package[] = [
               "Trekking de 15 minutos e visita à Praça de Quispillaccta.",
               "Cachoeiras de Ruqruqa e poços azul-turquesa (próprios para banho; levar roupa de banho).",
             ],
-            note: "Inclui busca no hotel, guia, ingresso e assistência constante. Não inclui refeições.",
+            note: "Não inclui refeições.",
           },
           {
             day: "Dia 5",
@@ -464,9 +469,11 @@ export const packages: Package[] = [
               "Puyas de Raimondi e Complexo Arqueológico de Intihuatana.",
               "Banhos do Inca, Lagoa de Pumacocha e Cidadela Inca de Vilcashuamán.",
             ],
-            note: "Inclui busca no hotel, guia, ingressos para Puyas e Intihuatana e assistência constante. Não inclui refeições nem passeio de barco.",
+            note: "Não inclui refeições nem passeio de barco.",
           },
         ],
+        itineraryNote:
+          "Todos os dias incluem busca no hotel, guia, ingressos e assistência constante.",
         includes: [
           "Recepção na rodoviária ou aeroporto",
           "4 noites de hospedagem e 4 cafés da manhã no hotel",

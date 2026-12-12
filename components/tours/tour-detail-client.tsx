@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { CalendarIcon } from "lucide-react"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel"
+import { Lightbox } from "@/components/ui/lightbox"
 import { whatsappUrl } from "@/lib/seo/site"
 
 const ui: Record<Locale, {
@@ -42,6 +43,7 @@ export function TourDetailClient({ tour }: { tour: Tour }) {
   const [api, setApi] = useState<CarouselApi>()
   const [current, setCurrent] = useState(0)
   const [count, setCount] = useState(0)
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
   useEffect(() => {
     if (!api) return
@@ -74,7 +76,7 @@ export function TourDetailClient({ tour }: { tour: Tour }) {
   return (
     <div className="min-h-screen pb-20">
       {/* Hero Image */}
-      <div className="relative h-[55vh] min-h-[400px] overflow-hidden">
+      <div className="relative h-[42vh] min-h-[300px] overflow-hidden sm:h-[55vh] sm:min-h-[400px]">
         <div
           className="absolute inset-0 bg-cover bg-center transition-all duration-700"
           style={{ backgroundImage: `url(${tour.image})` }}
@@ -89,20 +91,20 @@ export function TourDetailClient({ tour }: { tour: Tour }) {
       </div>
 
       {/* Content */}
-      <div className="mx-auto max-w-7xl px-4 py-16 lg:px-8 -mt-20 relative z-20">
-        <div className="grid gap-12 lg:grid-cols-3">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 -mt-16 sm:-mt-20 relative z-20">
+        <div className="grid gap-10 lg:grid-cols-3">
           {/* Main Content */}
-          <ScrollAnimation delay={0.1} className="lg:col-span-2 space-y-12 rounded-3xl bg-background p-8 md:p-12 shadow-2xl border border-border/50">
+          <ScrollAnimation delay={0.1} className="lg:col-span-2 space-y-10 rounded-3xl bg-background p-5 shadow-2xl border border-border/50 sm:p-8 md:p-12">
             {/* Title */}
             <div>
               <span className="inline-block rounded-full bg-primary/10 px-3 py-1.5 text-sm font-semibold text-primary mb-4">
                 {tourCategories.find((c) => c.id === tour.category)?.labels[locale] ?? "Tour"}
               </span>
-              <h1 className="text-4xl font-extrabold tracking-tight text-foreground md:text-5xl mb-6 leading-tight">
+              <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl md:text-5xl mb-6 leading-tight">
                 {tr.name}
               </h1>
 
-              <div className="flex flex-wrap items-center gap-6 text-sm font-medium text-muted-foreground border-b border-border pb-6">
+              <div className="flex flex-wrap items-center gap-4 text-sm font-medium text-muted-foreground border-b border-border pb-6 sm:gap-6">
                 <div className="flex items-center gap-2">
                   <Clock className="h-5 w-5 text-primary" />
                   <span className="flex flex-col">
@@ -161,7 +163,7 @@ export function TourDetailClient({ tour }: { tour: Tour }) {
             {tour.images && tour.images.length > 0 && (
               <div className="pt-8 border-t border-border/50">
                 <h2 className="text-2xl font-bold text-foreground mb-6">{label.gallery}</h2>
-                <div className="px-12">
+                <div className="px-2 sm:px-6 lg:px-12">
                   <Carousel 
                     setApi={setApi} 
                     opts={{ align: "start", loop: true }}
@@ -170,12 +172,17 @@ export function TourDetailClient({ tour }: { tour: Tour }) {
                     <CarouselContent className="-ml-4">
                       {tour.images.map((img, idx) => (
                         <CarouselItem key={idx} className="pl-4 md:basis-1/2 lg:basis-1/3">
-                          <div className="relative aspect-video rounded-2xl overflow-hidden group">
+                          <button
+                            type="button"
+                            onClick={() => setLightboxIndex(idx)}
+                            className="group relative block aspect-video w-full cursor-zoom-in overflow-hidden rounded-2xl"
+                            aria-label={`Ampliar imagen ${idx + 1}`}
+                          >
                             <div 
                               className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
                               style={{ backgroundImage: `url(${img})` }}
                             />
-                          </div>
+                          </button>
                         </CarouselItem>
                       ))}
                     </CarouselContent>
@@ -201,7 +208,7 @@ export function TourDetailClient({ tour }: { tour: Tour }) {
 
           {/* Booking Sidebar */}
           <ScrollAnimation delay={0.2} className="lg:col-span-1">
-            <div className="sticky top-32 rounded-3xl border border-border/50 bg-card p-8 shadow-2xl">
+            <div className="rounded-3xl border border-border/50 bg-card p-5 shadow-2xl sm:p-8 lg:sticky lg:top-32">
               <div className="mb-8">
                 <p className="text-sm font-semibold text-muted-foreground uppercase tracking-widest mb-2">{label.price}</p>
                 <div className="flex items-baseline gap-2">
@@ -244,6 +251,17 @@ export function TourDetailClient({ tour }: { tour: Tour }) {
             </div>
           </ScrollAnimation>
         </div>
+
+        {/* Lightbox */}
+        {lightboxIndex !== null && tour.images && (
+          <Lightbox
+            key={lightboxIndex}
+            images={tour.images}
+            initialIndex={lightboxIndex}
+            onClose={() => setLightboxIndex(null)}
+            alt={tr.name}
+          />
+        )}
 
         {/* Related tours */}
         {relatedTours.length > 0 && (
