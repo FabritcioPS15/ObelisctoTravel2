@@ -1,13 +1,13 @@
 "use client"
 
 import { useLang, type Locale } from "@/lib/store/lang"
-import { MapPin, Clock, Users, ArrowLeft, ArrowRight, CheckCircle } from "lucide-react"
+import { MapPin, Clock, Users, ArrowRight, CheckCircle } from "lucide-react"
 import { FaWhatsapp } from "react-icons/fa"
 import Link from "next/link"
 import { useState, useEffect } from "react"
 import { format } from "date-fns"
 import { es, enUS, ptBR } from "date-fns/locale"
-import { tourCategories, tours, type Tour } from "@/lib/data/tours"
+import { tours, type Tour } from "@/lib/data/tours"
 import { ScrollAnimation } from "@/components/ui/scroll-animation"
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input"
 import { CalendarIcon } from "lucide-react"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel"
 import { Lightbox } from "@/components/ui/lightbox"
+import { BackLink } from "@/components/ui/back-link"
 import { whatsappUrl } from "@/lib/seo/site"
 
 const ui: Record<Locale, {
@@ -82,11 +83,8 @@ export function TourDetailClient({ tour }: { tour: Tour }) {
           style={{ backgroundImage: `url(${tour.image})` }}
         />
         <div className="absolute inset-0 bg-black/40" />
-        <div className="absolute top-28 left-6 md:left-12 z-10">
-          <Link href="/tours" className="flex items-center gap-2 rounded-full bg-black/50 px-5 py-2.5 text-sm font-medium text-white hover:bg-black/70 transition-colors backdrop-blur-md border border-white/10">
-            <ArrowLeft className="h-4 w-4" />
-            {label.back}
-          </Link>
+        <div className="absolute top-28 left-4 z-10 sm:left-6 lg:left-12">
+          <BackLink href="/tours" label={label.back} />
         </div>
       </div>
 
@@ -97,27 +95,23 @@ export function TourDetailClient({ tour }: { tour: Tour }) {
           <ScrollAnimation delay={0.1} className="lg:col-span-2 space-y-10 rounded-3xl bg-background p-5 shadow-2xl border border-border/50 sm:p-8 md:p-12">
             {/* Title */}
             <div>
-              <span className="inline-block rounded-full bg-primary/10 px-3 py-1.5 text-sm font-semibold text-primary mb-4">
-                {tourCategories.find((c) => c.id === tour.category)?.labels[locale] ?? "Tour"}
-              </span>
-              <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl md:text-5xl mb-6 leading-tight">
+              <h1 className="font-hero text-4xl font-black tracking-tight text-foreground sm:text-5xl md:text-6xl mb-6 leading-[1.05]">
                 {tr.name}
               </h1>
 
-              <div className="flex flex-wrap items-center gap-4 text-sm font-medium text-muted-foreground border-b border-border pb-6 sm:gap-6">
-                <div className="flex items-center gap-2">
-                  <Clock className="h-5 w-5 text-primary" />
+              <div className="flex flex-wrap items-stretch gap-3 border-b border-border pb-6 text-sm font-medium text-muted-foreground">
+                <div className="flex flex-1 items-center gap-2.5 rounded-xl border border-border/60 bg-muted/30 px-4 py-3 min-w-[140px]">
+                  <Clock className="h-5 w-5 shrink-0 text-primary" />
                   <span className="flex flex-col">
-                    <span className="text-xs uppercase tracking-wider text-muted-foreground/70">{label.duration}</span>
-                    <span className="text-foreground">{tr.duration}</span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/70">{label.duration}</span>
+                    <span className="font-semibold text-foreground">{tr.duration}</span>
                   </span>
                 </div>
-                <div className="h-8 w-px bg-border" />
-                <div className="flex items-center gap-2">
-                  <Users className="h-5 w-5 text-primary" />
+                <div className="flex flex-1 items-center gap-2.5 rounded-xl border border-border/60 bg-muted/30 px-4 py-3 min-w-[140px]">
+                  <Users className="h-5 w-5 shrink-0 text-primary" />
                   <span className="flex flex-col">
-                    <span className="text-xs uppercase tracking-wider text-muted-foreground/70">{label.group}</span>
-                    <span className="text-foreground">{tr.groupSize}</span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/70">{label.group}</span>
+                    <span className="font-semibold text-foreground">{tr.groupSize}</span>
                   </span>
                 </div>
               </div>

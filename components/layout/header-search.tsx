@@ -130,7 +130,7 @@ export function HeaderSearch({
             setOpen(true)
           }}
           placeholder={label.placeholder}
-          className={`h-9 w-full rounded-xl border pl-9 pr-8 text-xs sm:text-sm outline-none transition-all ${
+          className={`h-9 w-full rounded-xl border pl-9 pr-8 font-sans text-xs sm:text-sm outline-none transition-all ${
             scrolled && !fullWidth
               ? "border-white/20 bg-white/10 text-white placeholder:text-white/60 focus:border-secondary focus:bg-white/15"
               : "border-border/70 bg-background/80 text-foreground placeholder:text-muted-foreground focus:border-primary"
@@ -155,7 +155,7 @@ export function HeaderSearch({
       {/* Results Dropdown */}
       {open && query.trim().length > 0 && (
         <div
-          className={`absolute top-full mt-2.5 z-50 rounded-3xl border border-border/60 bg-background/95 backdrop-blur-xl shadow-2xl shadow-black/10 overflow-hidden text-foreground ${
+          className={`absolute top-full mt-2.5 z-50 rounded-3xl border border-border/60 bg-background/95 font-sans backdrop-blur-xl shadow-2xl shadow-black/10 overflow-hidden text-foreground ${
             fullWidth ? "left-0 right-0" : "right-0 w-[min(92vw,540px)]"
           }`}
         >
@@ -165,7 +165,7 @@ export function HeaderSearch({
             </div>
           ) : (
             <>
-              <div className="px-4 py-2 bg-muted/40 border-b border-border/50 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+              <div className="px-4 py-2 bg-muted/40 border-b border-border/50 font-sans text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                 {results.length} {label.resultsCount}
               </div>
               <ul className="max-h-[420px] overflow-y-auto divide-y divide-border/40">

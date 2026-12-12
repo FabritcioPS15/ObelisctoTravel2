@@ -279,7 +279,7 @@ export function TourList() {
                     </div>
 
                     <div className="flex flex-1 flex-col p-6">
-                      <h3 className="mb-2 text-xl font-normal leading-snug text-foreground transition-colors group-hover:text-primary">
+                      <h3 className="mb-2 text-2xl font-bold leading-snug text-foreground transition-colors group-hover:text-primary">
                         {translation.name}
                       </h3>
                       <p className="mb-5 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">

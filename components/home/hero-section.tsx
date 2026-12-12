@@ -187,14 +187,14 @@ export function CarouselHero() {
               {slide.title}
             </h1>
 
-            <p className="mt-5 max-w-xl text-base font-medium leading-relaxed text-white/85 sm:text-lg lg:text-xl">
+            <p className="mt-5 max-w-xl font-sans text-base font-normal leading-relaxed text-white/85 sm:text-lg lg:text-xl">
               {slide.description}
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
                 href={slide.href}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-7 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:bg-secondary/90 hover:shadow-lg hover:shadow-secondary/30"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-7 py-3.5 font-sans text-sm font-bold text-white transition-all duration-300 hover:bg-secondary/90 hover:shadow-lg hover:shadow-secondary/30"
               >
                 {slide.cta}
                 <ArrowRight className="h-4 w-4" />
@@ -203,7 +203,7 @@ export function CarouselHero() {
                 href={whatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-all duration-300 hover:border-white/60 hover:bg-white/20"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-7 py-3.5 font-sans text-sm font-bold text-white backdrop-blur-sm transition-all duration-300 hover:border-white/60 hover:bg-white/20"
               >
                 <FaWhatsapp className="h-4 w-4 text-[#25D366]" />
                 Cotizar mi viaje

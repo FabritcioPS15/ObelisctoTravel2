@@ -1,7 +1,7 @@
 "use client"
 
 import { useLang, type Locale } from "@/lib/store/lang"
-import { Clock, CheckCircle, XCircle, ArrowLeft, Users, Building2, MapPin, Info, AlertTriangle } from "lucide-react"
+import { Clock, CheckCircle, XCircle, Users, Building2, MapPin, Info, AlertTriangle } from "lucide-react"
 import { FaWhatsapp } from "react-icons/fa"
 import Link from "next/link"
 import { useState, useEffect } from "react"
@@ -22,6 +22,7 @@ import { DateInfoIcon } from "@/components/ui/date-info-icon"
 import { DateRange } from "react-day-picker"
 import { motion, useReducedMotion } from "framer-motion"
 import { Lightbox } from "@/components/ui/lightbox"
+import { BackLink } from "@/components/ui/back-link"
 import { whatsappUrl } from "@/lib/seo/site"
 
 const locales = { es, en: enUS, pt: ptBR }
@@ -161,14 +162,8 @@ export function PackageDetailClient({ pkg }: { pkg: Package }) {
           style={{ backgroundImage: `url(${pkg.image})` }}
         />
         <div className="absolute inset-0 bg-black/40" />
-        <div className="absolute top-28 left-6 md:left-12 z-10">
-          <Link
-            href="/paquetes"
-            className="flex items-center gap-2 rounded-full bg-black/50 px-5 py-2.5 text-sm font-medium text-white hover:bg-black/70 transition-colors backdrop-blur-md border border-white/10"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            {label.back}
-          </Link>
+        <div className="absolute top-28 left-4 z-10 sm:left-6 lg:left-12">
+          <BackLink href="/paquetes" label={label.back} />
         </div>
       </div>
 
@@ -179,15 +174,12 @@ export function PackageDetailClient({ pkg }: { pkg: Package }) {
           <div className="lg:col-span-2 space-y-10 rounded-3xl bg-background p-5 shadow-2xl border border-border/50 sm:p-8 md:p-12">
             {/* Title */}
             <div>
-              <span className="inline-block rounded-full bg-primary/10 px-3 py-1.5 text-sm font-semibold text-primary mb-4">
-                {tr.badge}
-              </span>
-              <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl md:text-5xl mb-6 leading-tight">
+              <h1 className="font-hero text-4xl font-black tracking-tight text-foreground sm:text-5xl md:text-6xl mb-6 leading-[1.05]">
                 {tr.name}
               </h1>
 
-              <div className="flex flex-wrap items-center gap-4 text-sm font-medium text-muted-foreground border-b border-border pb-6 sm:gap-6">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-stretch gap-3 border-b border-border pb-6 text-sm font-medium text-muted-foreground">
+                <div className="flex items-center gap-2.5 rounded-xl border border-border/60 bg-muted/30 px-4 py-3">
                   <Clock className="h-5 w-5 text-primary" />
                   <span className="flex flex-col">
                     <span className="text-xs uppercase tracking-wider text-muted-foreground/70">

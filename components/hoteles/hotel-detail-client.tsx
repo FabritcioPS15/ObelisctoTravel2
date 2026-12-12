@@ -1,12 +1,13 @@
 "use client"
 
 import { useLang, type Locale } from "@/lib/store/lang"
-import { Star, MapPin, ArrowLeft, ArrowRight, CheckCircle } from "lucide-react"
+import { Star, MapPin, ArrowRight, CheckCircle } from "lucide-react"
 import { FaWhatsapp } from "react-icons/fa"
 import Link from "next/link"
 import { useState } from "react"
 import type { Hotel } from "@/lib/data/hotels"
 import { Lightbox } from "@/components/ui/lightbox"
+import { BackLink } from "@/components/ui/back-link"
 import { whatsappUrl } from "@/lib/seo/site"
 
 const typeLabel: Record<string, Record<Locale, string>> = {
@@ -50,11 +51,8 @@ export function HotelDetailClient({ hotel }: { hotel: Hotel }) {
             />
           ))}
         </div>
-        <div className="absolute top-28 left-4 sm:left-6">
-          <Link href="/hoteles" className="flex items-center gap-2 rounded-full bg-black/50 px-4 py-2 text-sm text-white hover:bg-black/70 transition-colors backdrop-blur-sm">
-            <ArrowLeft className="h-4 w-4" />
-            {label.back}
-          </Link>
+        <div className="absolute top-28 left-4 z-10 sm:left-6 lg:left-12">
+          <BackLink href="/hoteles" label={label.back} />
         </div>
         <div className="absolute top-28 right-4 sm:right-6">
           <span className="rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground">
@@ -74,7 +72,7 @@ export function HotelDetailClient({ hotel }: { hotel: Hotel }) {
                 <MapPin className="h-4 w-4 text-primary" />
                 {tr.location}
               </div>
-              <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl mb-3">{tr.name}</h1>
+              <h1 className="font-hero text-4xl font-black tracking-tight text-foreground md:text-5xl mb-3">{tr.name}</h1>
               <div className="flex items-center gap-2">
                 <div className="flex items-center gap-1">
                   {[...Array(5)].map((_, i) => (

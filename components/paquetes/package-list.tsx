@@ -60,7 +60,7 @@ export function PackageList() {
               </div>
 
               <div className="flex flex-1 flex-col p-6">
-                <h3 className="text-2xl font-normal text-foreground leading-snug mb-2 group-hover:text-primary transition-colors">
+                <h3 className="text-2xl font-bold text-foreground leading-snug mb-2 group-hover:text-primary transition-colors">
                   {tr.name}
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-5">

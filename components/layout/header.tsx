@@ -112,18 +112,23 @@ export function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
+      // Freeze the collapsed/expanded state while the mobile menu is open
+      // so the header (and the absolutely-positioned menu) doesn't jump
+      if (mobileMenuOpen) return
       setScrolled(window.scrollY > 20)
     }
     handleScroll()
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+  }, [mobileMenuOpen])
 
   // Lock body scroll while the mobile menu is open
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? "hidden" : ""
+    document.documentElement.style.overflow = mobileMenuOpen ? "hidden" : ""
     return () => {
       document.body.style.overflow = ""
+      document.documentElement.style.overflow = ""
     }
   }, [mobileMenuOpen])
 
@@ -258,7 +263,7 @@ export function Header() {
       initial={{ y: -12, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed top-0 left-0 right-0 z-50"
+      className="font-hero fixed top-0 left-0 right-0 z-50"
     >
       {/* Top Utility Bar: Quiénes somos, Contáctenos & Redes sociales */}
       <div
@@ -266,7 +271,7 @@ export function Header() {
           scrolled ? "h-0 opacity-0 border-none" : "h-9 opacity-100 border-b border-white/10"
         }`}
       >
-        <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between px-4 lg:px-8 text-xs font-light">
+        <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between px-4 font-sans lg:px-8 text-xs font-light">
           <div className="flex items-center gap-4 sm:gap-5">
             <Link
               href="/nosotros"
@@ -349,7 +354,7 @@ export function Header() {
                 >
                   <Link
                     href={item.href}
-                    className={`group relative flex items-center gap-1.5 text-sm font-medium transition-colors ${
+                    className={`group relative flex items-center gap-1.5 text-sm font-semibold transition-colors ${
                       isActive(item.href)
                         ? scrolled
                           ? "text-secondary"
@@ -620,7 +625,7 @@ export function Header() {
 
             <Link href="/contacto">
               <Button
-                className={`rounded-xl px-4 py-2 text-xs xl:text-sm font-medium shadow-md transition-all duration-200 hover:scale-105 ${
+                className={`rounded-xl px-4 py-2 text-xs xl:text-sm font-bold shadow-md transition-all duration-200 hover:scale-105 ${
                   scrolled
                     ? "bg-secondary text-white hover:bg-secondary/90 shadow-secondary/20"
                     : "bg-primary text-primary-foreground hover:bg-primary/90 shadow-primary/20"
@@ -690,7 +695,7 @@ export function Header() {
                 <Link
                   href="/"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center gap-2.5 rounded-xl px-4 py-3 text-[15px] font-medium transition-colors ${
+                  className={`flex items-center gap-2.5 rounded-xl px-4 py-3 text-[15px] font-semibold transition-colors ${
                     pathname === "/"
                       ? "bg-primary/10 text-primary"
                       : "text-foreground hover:bg-primary/5 hover:text-primary"
@@ -709,7 +714,7 @@ export function Header() {
                         <Link
                           href={item.href}
                           onClick={() => setMobileMenuOpen(false)}
-                          className={`flex flex-1 items-center gap-2.5 rounded-xl px-4 py-3 text-[15px] font-medium transition-colors ${
+                          className={`flex flex-1 items-center gap-2.5 rounded-xl px-4 py-3 text-[15px] font-semibold transition-colors ${
                             isActive(item.href)
                               ? "bg-primary/10 text-primary"
                               : "text-foreground hover:bg-primary/5 hover:text-primary"
